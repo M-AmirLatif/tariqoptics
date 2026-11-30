@@ -203,7 +203,7 @@
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme');
+    const current = document.documentElement.getAttribute('data-theme') || (getSystemPrefersDark() ? 'dark' : 'light');
     const nextTheme = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('tariq_optical_theme', nextTheme);
@@ -644,15 +644,11 @@
         `}
       </div>
 
-      <!-- Collapsible Details Accordion -->
-      <div class="product-details-accordion">
-        <button type="button" class="btn btn-details-toggle" aria-expanded="false" data-id="${product.id}" aria-label="View or hide details">
-          <span class="toggle-text">View Details</span>
-          <span class="toggle-icon" aria-hidden="true">▼</span>
+      <!-- View Specs & Details Trigger -->
+      <div class="product-details-action">
+        <button type="button" class="btn btn-view-specs" data-action="view-specs" data-index="${index}" aria-label="View full details and specs for ${escapeHtml(product.name)}">
+          <span>🔍 View Full Specs & Details</span>
         </button>
-        <div class="product-specs-collapse" id="specs-box-${product.id}">
-          ${renderSpecsTable(product)}
-        </div>
       </div>
 
       <div class="card-actions">
@@ -673,22 +669,12 @@
     titleEl.addEventListener('click', openLightboxHandler);
     titleEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLightboxHandler(); });
 
-    // Bind Details Toggle Accordion
-    const toggleBtn = card.querySelector('.btn-details-toggle');
-    const collapseBox = card.querySelector('.product-specs-collapse');
-    if (toggleBtn && collapseBox) {
-      toggleBtn.addEventListener('click', (e) => {
+    // Bind Details Trigger to Open Lightbox Modal
+    const viewSpecsBtn = card.querySelector('[data-action="view-specs"]');
+    if (viewSpecsBtn) {
+      viewSpecsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = collapseBox.classList.contains('is-open');
-        if (isOpen) {
-          collapseBox.classList.remove('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.querySelector('.toggle-text').textContent = 'View Details';
-        } else {
-          collapseBox.classList.add('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'true');
-          toggleBtn.querySelector('.toggle-text').textContent = 'Hide Details';
-        }
+        openLightbox(index);
       });
     }
 
@@ -1525,10 +1511,13 @@
 
   // Setup Event Listeners
   function setupEventListeners() {
-    // Theme Toggle
-    if (dom.themeToggle) {
-      dom.themeToggle.addEventListener('click', toggleTheme);
-    }
+    // Theme Toggle (both header button and mobile drawer button)
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleTheme();
+      });
+    });
 
     // Search Input
     if (dom.searchInput) {

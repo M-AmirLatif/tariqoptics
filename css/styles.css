@@ -620,6 +620,10 @@ img {
   margin-top: 0.5rem;
 }
 
+.hero-actions .btn {
+  white-space: nowrap;
+}
+
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -1121,7 +1125,7 @@ img {
   grid-template-columns: 1fr;
   gap: 1.5rem;
   margin-bottom: 2.5rem;
-  align-items: start; /* Prevents cards in the same row from stretching into massive empty blocks when one card opens details */
+  align-items: stretch;
 }
 
 @media (min-width: 600px) {
@@ -1161,8 +1165,8 @@ img {
   overflow: hidden;
   word-break: break-word;
   overflow-wrap: break-word;
-  height: auto;
-  align-self: start;
+  height: 100%;
+}
 }
 
 .product-card:hover {
@@ -1437,7 +1441,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: 0.65rem;
+  margin-top: auto; /* Aligns all buttons at the bottom of the row */
 }
 
 .btn-add-cart {
@@ -3506,18 +3510,35 @@ html, body {
     margin: 0 auto !important;
   }
   .hero-actions {
-    justify-content: center !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.65rem !important;
     width: 100% !important;
+    max-width: 440px !important;
+    margin: 0.75rem auto 0 !important;
+    justify-content: center !important;
   }
-  .hero-actions .btn {
-    flex: 1 1 calc(50% - 0.5rem);
-    min-width: 130px;
-    font-size: 0.95rem;
-    padding: 0.65rem 0.85rem;
+  .hero-actions .btn-brass {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    font-size: 1.05rem !important;
+    padding: 0.85rem 1.25rem !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .hero-actions .conf-phone-primary,
+  .hero-actions .conf-whatsapp-btn {
+    flex: 1 1 calc(50% - 0.35rem) !important;
+    font-size: 0.95rem !important;
+    padding: 0.75rem 0.85rem !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
   }
 }
 
-/* Product Card Compact Details Accordion */
+/* Product Card Specifications Trigger */
 .product-badge-row {
   display: flex;
   justify-content: space-between;
@@ -3535,75 +3556,46 @@ html, body {
   margin-bottom: 0 !important;
 }
 
-.product-details-accordion {
+.product-details-action {
   width: 100%;
-  margin: 0.5rem 0 0.85rem;
+  margin: 0.35rem 0 0.65rem;
 }
 
-.btn-details-toggle {
+.btn-view-specs {
   width: 100%;
   background: var(--bg);
-  border: 1.5px dashed var(--line);
+  border: 1.5px solid var(--line);
   color: var(--heading);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0.45rem;
   cursor: pointer;
   transition: all 0.25s ease;
   min-height: 38px;
 }
 
-.btn-details-toggle:hover {
+.btn-view-specs:hover {
   background: var(--glass-light);
   border-color: var(--glass);
   color: var(--glass-dark);
+  transform: translateY(-1px);
 }
 
-[data-theme="dark"] .btn-details-toggle {
+[data-theme="dark"] .btn-view-specs {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
 }
 
-[data-theme="dark"] .btn-details-toggle:hover {
+[data-theme="dark"] .btn-view-specs:hover {
   background: rgba(43, 181, 176, 0.15);
   border-color: var(--glass);
   color: var(--glass);
-}
-
-.btn-details-toggle .toggle-icon {
-  font-size: 0.8rem;
-  transition: transform 0.25s ease;
-  display: inline-block;
-}
-
-.btn-details-toggle[aria-expanded="true"] {
-  border-style: solid;
-  border-color: var(--glass);
-  background: var(--glass-light);
-  margin-bottom: 0.65rem;
-}
-
-.btn-details-toggle[aria-expanded="true"] .toggle-icon {
-  transform: rotate(180deg);
-}
-
-.product-specs-collapse {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), opacity 0.25s ease;
-}
-
-.product-specs-collapse.is-open {
-  max-height: 900px;
-  opacity: 1;
-  transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
-  margin-bottom: 0.5rem;
 }
 
 /* Mobile Filter Controls Tuning */
