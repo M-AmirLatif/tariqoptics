@@ -1,6 +1,6 @@
 """
-طارق آپٹیکل سنٹر (Tariq Optical Centre)
-Script to seed all 137 products from products.json into Supabase table 'products'.
+Tariq Optical Centre
+Script to seed all products from products.json into Supabase table 'products'.
 Usage:
   python seed_supabase.py <SUPABASE_URL> <SUPABASE_SERVICE_ROLE_KEY_OR_ANON_KEY>
 """
@@ -49,9 +49,9 @@ def main():
             "name": p.get("name", ""),
             "name_en": p.get("nameEn", ""),
             "price": p.get("price", 0),
-            "gender": p.get("gender", "سب کے لیے"),
+            "gender": p.get("gender", "Unisex / All"),
             "img": p.get("img", ""),
-            "stock": p.get("stock", "موجود ہے"),
+            "stock": p.get("stock", "In Stock"),
             "in_stock": p.get("inStock", True),
             "featured": p.get("featured", False),
             "specs": p.get("specs", {})

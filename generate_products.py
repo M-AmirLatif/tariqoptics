@@ -57,7 +57,7 @@ def generate():
                 
             gender = safe_get(row, 'gender') or 'unisex'
             shape = safe_get(row, 'shape')
-            subcat = shape or safe_get(row, 'kind') or safe_get(row, 'coating') or 'عام'
+            subcat = shape or safe_get(row, 'kind') or safe_get(row, 'coating') or 'Standard'
             
             # Build specs dictionary - strictly omit unknown/empty fields
             specs = {}
@@ -80,17 +80,17 @@ def generate():
             if note:
                 specs['note'] = note
                 
-            stock_val = safe_get(row, 'stock') or 'موجود ہے'
-            is_in_stock = (stock_val != 'ختم ہے')
+            stock_val = safe_get(row, 'stock') or 'In Stock'
+            is_in_stock = (stock_val not in ['Out of Stock', 'Hidden'])
             featured_val = safe_get(row, 'featured').lower()
-            featured = featured_val in ['true', '1', 'yes', 'ہاں']
+            featured = featured_val in ['true', '1', 'yes', 'y']
             
             item = {
                 "id": idx,
                 "cat": cat,
                 "code": code,
                 "type": subcat,
-                "name": name if name else f"ماڈل {code}",
+                "name": name if name else f"Model {code}",
                 "price": price,
                 "gender": gender,
                 "img": img,

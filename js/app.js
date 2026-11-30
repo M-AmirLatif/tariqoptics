@@ -1,5 +1,5 @@
 /**
- * طارق آپٹیکل سنٹر (Tariq Optical Centre) - Main Application Logic
+ * Tariq Optical Centre - Main Application Logic
  * Vanilla JavaScript (No frameworks, No dependencies)
  */
 
@@ -137,13 +137,13 @@
 
   // Format currency
   function formatRs(amount) {
-    if (!amount || amount <= 0) return 'قیمت واٹس ایپ پر پوچھیں';
-    return `<span class="price-currency">روپے</span> <span class="num" dir="ltr">${Number(amount).toLocaleString('en-US')}</span>`;
+    if (!amount || amount <= 0) return 'Inquire Price on WhatsApp';
+    return `<span class="price-currency">Rs.</span> <span class="num" dir="ltr">${Number(amount).toLocaleString('en-US')}</span>`;
   }
 
   // Format plain text Rs for WhatsApp message
   function formatRsPlain(amount) {
-    if (!amount || amount <= 0) return 'قیمت رابطہ پر طے ہوگی';
+    if (!amount || amount <= 0) return 'Price on Inquiry';
     return `Rs ${Number(amount).toLocaleString('en-US')}`;
   }
 
@@ -181,11 +181,11 @@
       if (icon) {
         icon.innerHTML = isDark ? THEME_SUN_SVG : THEME_MOON_SVG;
       }
-      btn.setAttribute('aria-label', isDark ? 'لائٹ موڈ آن کریں (White Mode)' : 'ڈارک موڈ آن کریں (Dark Mode)');
-      btn.setAttribute('title', isDark ? 'لائٹ موڈ آن کریں (White Mode)' : 'ڈارک موڈ آن کریں (Dark Mode)');
+      btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
       const label = btn.querySelector('.drawer-theme-text');
       if (label) {
-        label.textContent = isDark ? 'وائٹ موڈ لگائیں' : 'ڈارک موڈ لگائیں';
+        label.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
       }
     });
   }
@@ -278,9 +278,9 @@
       name: p.name,
       nameEn: p.name_en || p.nameEn || '',
       price: typeof p.price === 'string' ? parseFloat(p.price) : p.price,
-      gender: p.gender || 'سب کے لیے',
+      gender: p.gender || 'Unisex / All',
       img: p.img,
-      stock: p.stock || (p.in_stock ? 'موجود ہے' : 'ختم ہے'),
+      stock: p.stock || (p.in_stock ? 'In Stock' : 'Out of Stock'),
       inStock: p.in_stock !== false,
       featured: !!p.featured,
       specs: p.specs || {}
@@ -421,7 +421,7 @@
       colors.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c;
-        opt.textContent = `رنگ: ${c}`;
+        opt.textContent = `Color: ${c}`;
         dom.filterColor.appendChild(opt);
       });
     }
@@ -430,7 +430,7 @@
       materials.forEach(m => {
         const opt = document.createElement('option');
         opt.value = m;
-        opt.textContent = `میٹریل: ${m}`;
+        opt.textContent = `Material: ${m}`;
         dom.filterMaterial.appendChild(opt);
       });
     }
@@ -484,7 +484,7 @@
     if (state.filters.gender !== 'all') {
       list = list.filter(p => {
         const g = p.specs?.gender || p.gender || '';
-        return g.includes(state.filters.gender) || g.includes('سب کے لیے') || g === 'unisex';
+        const fg = state.filters.gender.toLowerCase(); return g.toLowerCase().includes(fg) || g.toLowerCase().includes('unisex') || fg === 'all';
       });
     }
 
@@ -503,7 +503,7 @@
 
     // 7. In-Stock Only
     if (state.filters.inStockOnly) {
-      list = list.filter(p => p.inStock === true || (p.specs?.stock && p.specs.stock !== 'ختم ہے'));
+      list = list.filter(p => p.inStock === true || (p.specs?.stock && p.specs.stock !== 'Out of Stock'));
     }
 
     // 8. Sorting
@@ -564,7 +564,7 @@
 
     const total = state.filteredProducts.length;
     if (dom.filterCountLabel) {
-      dom.filterCountLabel.innerHTML = `دستیاب مصنوعات: <strong class="num">${total}</strong>`;
+      dom.filterCountLabel.innerHTML = `Available Products: <strong class="num">${total}</strong>`;
     }
 
     if (total === 0) {
@@ -594,7 +594,7 @@
     card.className = 'product-card';
     card.setAttribute('data-id', product.id);
 
-    const isInStock = product.inStock !== false && product.specs?.stock !== 'ختم ہے';
+    const isInStock = product.inStock !== false && product.specs?.stock !== 'Out of Stock';
     const cartItem = state.cart.find(item => item.id === product.id);
     const cartQty = cartItem ? cartItem.qty : 0;
 
@@ -608,10 +608,10 @@
     // g) Buttons
 
     card.innerHTML = `
-      <div class="product-image-container" tabindex="0" role="button" aria-label="زوم کریں - ${escapeHtml(product.name)}">
+      <div class="product-image-container" tabindex="0" role="button" aria-label="Zoom - ${escapeHtml(product.name)}">
         <img 
           src="${escapeHtml(product.img)}" 
-          alt="${escapeHtml(product.name)} - طارق آپٹیکل سنٹر قصور" 
+          alt="${escapeHtml(product.name)} - Tariq Optical Centre Kasur" 
           loading="lazy" 
           decoding="async"
           width="800"
@@ -619,34 +619,33 @@
           class="product-img"
           onerror="this.onerror=null; this.src='images/placeholder-glasses.svg';"
         />
-        <div class="zoom-badge">🔍 زوم کریں</div>
+        <div class="zoom-badge">🔍 Zoom</div>
       </div>
 
       <h3 class="product-name" tabindex="0" role="button">
-        <span class="product-title-urdu">${escapeHtml(product.name)}</span>
-        ${product.nameEn ? `<span class="product-title-en" dir="ltr">${escapeHtml(product.nameEn)}</span>` : ''}
+        <span class="product-title-en">${escapeHtml(product.name || product.nameEn)}</span>
       </h3>
       
       <div class="product-badge-row">
-        <span class="product-code-tag"><bdi>کوڈ:</bdi> <bdi class="num" dir="ltr">${escapeHtml(product.code || product.specs?.code || 'N/A')}</bdi></span>
+        <span class="product-code-tag"><bdi>Code:</bdi> <bdi class="num" dir="ltr">${escapeHtml(product.code || product.specs?.code || 'N/A')}</bdi></span>
         <span class="availability-badge ${isInStock ? 'badge-in-stock' : 'badge-out-of-stock'}">
-          ${isInStock ? '● موجود ہے' : '✕ ختم ہے'}
+          ${isInStock ? '● In Stock' : '✕ Out of Stock'}
         </span>
       </div>
 
       <div class="price-box">
         ${product.price > 0 ? `
-          <div class="price-main"><span class="price-currency">روپے</span> <span class="num" dir="ltr">${Number(product.price).toLocaleString('en-US')}</span></div>
-          <span class="price-tag-sub">معیاری ریٹ</span>
+          <div class="price-main"><span class="price-currency">Rs.</span> <span class="num" dir="ltr">${Number(product.price).toLocaleString('en-US')}</span></div>
+          <span class="price-tag-sub">Standard Rate</span>
         ` : `
-          <div class="price-main price-ask">💬 قیمت واٹس ایپ پر پوچھیں</div>
+          <div class="price-main price-ask">💬 Inquire Price on WhatsApp</div>
         `}
       </div>
 
       <!-- Collapsible Details Accordion -->
       <div class="product-details-accordion">
-        <button type="button" class="btn btn-details-toggle" aria-expanded="false" data-id="${product.id}" aria-label="تفصیلات دیکھیں یا چھپائیں">
-          <span class="toggle-text">تفصیلات دیکھیں</span>
+        <button type="button" class="btn btn-details-toggle" aria-expanded="false" data-id="${product.id}" aria-label="View or hide details">
+          <span class="toggle-text">View Details</span>
           <span class="toggle-icon" aria-hidden="true">▼</span>
         </button>
         <div class="product-specs-collapse" id="specs-box-${product.id}">
@@ -657,7 +656,7 @@
       <div class="card-actions">
         ${renderCardActionButton(product, cartQty, isInStock)}
         <button type="button" class="btn btn-ask-wa" data-action="ask-wa" data-id="${product.id}">
-          💬 واٹس ایپ پر پوچھیں
+          💬 Inquire on WhatsApp
         </button>
       </div>
     `;
@@ -682,11 +681,11 @@
         if (isOpen) {
           collapseBox.classList.remove('is-open');
           toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.querySelector('.toggle-text').textContent = 'تفصیلات دیکھیں';
+          toggleBtn.querySelector('.toggle-text').textContent = 'View Details';
         } else {
           collapseBox.classList.add('is-open');
           toggleBtn.setAttribute('aria-expanded', 'true');
-          toggleBtn.querySelector('.toggle-text').textContent = 'تفصیلات چھپائیں';
+          toggleBtn.querySelector('.toggle-text').textContent = 'Hide Details';
         }
       });
     }
@@ -700,29 +699,29 @@
     return card;
   }
 
-  // Render Action Button: Either "+ آرڈر میں ڈالیں" or Stepper "− qty +"
+  // Render Action Button: Either "+ Add to Cart" or Stepper "− qty +"
   function renderCardActionButton(product, qty, isInStock) {
     if (!isInStock) {
       return `
         <button type="button" class="btn btn-add-cart" disabled aria-disabled="true">
-          ختم ہے (دستیاب نہیں)
+          Out of Stock
         </button>
       `;
     }
 
     if (qty > 0) {
       return `
-        <div class="qty-stepper" aria-label="تعداد تبدیل کریں">
-          <button type="button" class="stepper-btn" data-action="decrease" data-id="${product.id}" aria-label="ایک کم کریں">−</button>
+        <div class="qty-stepper" aria-label="Change quantity">
+          <button type="button" class="stepper-btn" data-action="decrease" data-id="${product.id}" aria-label="Decrease quantity by one">−</button>
           <span class="stepper-num num">${qty}</span>
-          <button type="button" class="stepper-btn" data-action="increase" data-id="${product.id}" aria-label="ایک زیادہ کریں">+</button>
+          <button type="button" class="stepper-btn" data-action="increase" data-id="${product.id}" aria-label="Increase quantity by one">+</button>
         </div>
       `;
     }
 
     return `
       <button type="button" class="btn btn-add-cart" data-action="add" data-id="${product.id}">
-        🛒 آرڈر میں ڈالیں
+        🛒 Add to Cart
       </button>
     `;
   }
@@ -855,7 +854,7 @@
   function handlePrescriptionFile(file) {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      alert('برائے مہربانی صرف تصویر (JPG یا PNG) اپلوڈ کریں۔');
+      alert('Please upload an image file (JPG, PNG, or WEBP).');
       return;
     }
 
@@ -976,9 +975,9 @@
       container.innerHTML = `
         <div style="text-align:center; padding:1.75rem 1rem; color:var(--muted);">
           <div style="font-size:2.8rem; margin-bottom:0.4rem;">🛒</div>
-          <p style="font-size:1.08rem; font-weight:700; color:var(--heading); margin-bottom:0.35rem;">آپ کے آرڈر میں ابھی کوئی فریم یا چشمہ شامل نہیں ہے۔</p>
-          <p style="font-size:0.92rem; margin-bottom:0.85rem;">کیٹلاگ سے فریم اور لینز منتخب کریں یا صرف اپنا نسخہ / کارڈ اپلوڈ کر کے بھی آرڈر بھیج سکتے ہیں!</p>
-          <button type="button" class="btn btn-outline" data-action="cart-browse">👓 مصنوعات دیکھیں</button>
+          <p style="font-size:1.08rem; font-weight:700; color:var(--heading); margin-bottom:0.35rem;">Your cart is currently empty.</p>
+          <p style="font-size:0.92rem; margin-bottom:0.85rem;">Select frames and lenses from the catalog, or simply upload your prescription slip to place an order!</p>
+          <button type="button" class="btn btn-outline" data-action="cart-browse">👓 Browse Catalog</button>
         </div>
       `;
       const browseBtn = container.querySelector('[data-action="cart-browse"]');
@@ -1000,20 +999,20 @@
       card.className = 'cart-item-card';
 
       const specTags = [];
-      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">رنگ: ${escapeHtml(item.specs.color)}</span>`);
-      if (item.specs?.size) specTags.push(`<span class="cart-item-spec-pill">سائز: ${escapeHtml(item.specs.size)}</span>`);
-      if (item.specs?.coating) specTags.push(`<span class="cart-item-spec-pill">کوٹنگ: ${escapeHtml(item.specs.coating)}</span>`);
+      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">Color: ${escapeHtml(item.specs.color)}</span>`);
+      if (item.specs?.size) specTags.push(`<span class="cart-item-spec-pill">Size: ${escapeHtml(item.specs.size)}</span>`);
+      if (item.specs?.coating) specTags.push(`<span class="cart-item-spec-pill">Coating: ${escapeHtml(item.specs.coating)}</span>`);
 
       card.innerHTML = `
         <div class="cart-item-header">
           <div class="cart-item-title-col">
             <h4 class="cart-item-name">${escapeHtml(item.name)}</h4>
             <div class="cart-item-tags">
-              <span class="cart-item-code-tag">کوڈ: <bdi class="num" dir="ltr">${escapeHtml(item.code)}</bdi></span>
+              <span class="cart-item-code-tag">Code: <bdi class="num" dir="ltr">${escapeHtml(item.code)}</bdi></span>
               ${specTags.join('')}
             </div>
           </div>
-          <button type="button" class="cart-item-remove-btn" data-action="cart-remove" data-id="${item.id}" aria-label="${escapeHtml(item.name)} حذف کریں" title="آرڈر سے ہٹائیں">
+          <button type="button" class="cart-item-remove-btn" data-action="cart-remove" data-id="${item.id}" aria-label="Remove ${escapeHtml(item.name)}" title="Remove from cart">
             🗑️
           </button>
         </div>
@@ -1028,7 +1027,7 @@
               <span class="cart-item-rate-text"><bdi class="num">${item.qty}</bdi> × <bdi class="num">Rs ${item.price.toLocaleString('en-US')}</bdi></span>
               <span class="cart-item-total-text num" dir="ltr">Rs ${(item.price * item.qty).toLocaleString('en-US')}</span>
             ` : `
-              <span class="cart-item-total-text" style="font-size:0.95rem;">قیمت رابطہ پر طے ہوگی</span>
+              <span class="cart-item-total-text" style="font-size:0.95rem;">Price on Inquiry</span>
             `}
           </div>
         </div>
@@ -1044,10 +1043,10 @@
     if (totalBarEl) {
       totalBarEl.innerHTML = `
         <div class="cart-total-row">
-          <span style="font-weight:700;">کل رقم:</span>
+          <span style="font-weight:700;">Total:</span>
           <span class="num" dir="ltr" style="font-weight:800;">Rs ${totalPrice.toLocaleString('en-US')}</span>
         </div>
-        ${hasUnpriced ? `<div style="font-size:0.85rem; color:var(--muted); margin-top:3px;">* بغیر قیمت والے آئٹمز کی قیمت واٹس ایپ پر طے ہوگی۔</div>` : ''}
+        ${hasUnpriced ? `<div style="font-size:0.85rem; color:var(--muted); margin-top:3px;">* Unpriced items will be confirmed via WhatsApp.</div>` : ''}
       `;
     }
   }
@@ -1069,7 +1068,7 @@
       if (totalCount > 0) {
         dom.stickyCartBar.classList.add('active');
         document.body.classList.add('cart-active');
-        dom.cartBarCount.innerHTML = `<span class="num">${totalCount}</span> آئٹم منتخب`;
+        dom.cartBarCount.innerHTML = `<span class="num">${totalCount}</span> item${totalCount === 1 ? '' : 's'} selected`;
         dom.cartBarTotal.innerHTML = hasUnpriced 
           ? `Rs <span class="num">${totalPrice.toLocaleString('en-US')}</span>`
           : `Rs <span class="num">${totalPrice.toLocaleString('en-US')}</span>`;
@@ -1094,7 +1093,7 @@
 
     // Update Modal Cart Count Badge
     if (dom.modalCartItemCount) {
-      dom.modalCartItemCount.textContent = `${totalCount} آئٹم`;
+      dom.modalCartItemCount.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
     }
 
     const hasCard = state.prescriptionImage !== null;
@@ -1115,11 +1114,11 @@
         btn.style.opacity = '1';
         btn.style.cursor = 'pointer';
         if (totalCount > 0 && hasCard) {
-          btn.innerHTML = '<span>✅</span> <span>فریم، لینز اور کارڈ واٹس ایپ پر بھیجیں</span>';
+          btn.innerHTML = '<span>✅</span> <span>Send Eyewear & Prescription via WhatsApp</span>';
         } else if (hasCard) {
-          btn.innerHTML = '<span>✅</span> <span>آنکھوں کا کارڈ واٹس ایپ پر بھیجیں</span>';
+          btn.innerHTML = '<span>✅</span> <span>Send Prescription Card via WhatsApp</span>';
         } else {
-          btn.innerHTML = '<span>✅</span> <span>واٹس ایپ پر آرڈر بھیجیں</span>';
+          btn.innerHTML = '<span>✅</span> <span>Confirm Order via WhatsApp</span>';
         }
       } else {
         btn.disabled = true;
@@ -1127,7 +1126,7 @@
         btn.classList.add('btn-order-disabled');
         btn.style.opacity = '1';
         btn.style.cursor = 'not-allowed';
-        btn.innerHTML = '<span>🛒</span> <span>پہلے پروڈکٹ منتخب کریں یا کارڈ اپلوڈ کریں</span>';
+        btn.innerHTML = '<span>🛒</span> <span>Select product or upload card first</span>';
       }
     });
 
@@ -1139,20 +1138,20 @@
   // Ask about Single Product on WhatsApp
   function askProductOnWhatsApp(product) {
     const code = product.code || product.specs?.code || 'N/A';
-    const color = product.specs?.color || 'معیاری';
+    const color = product.specs?.color || 'Standard';
     const size = product.specs?.size || product.specs?.shape || '';
     
-    let msg = `السلام علیکم طارق آپٹیکل سنٹر!\nمیں اس پروڈکٹ کے بارے میں معلوم کرنا چاہتا ہوں:\n\n`;
-    msg += `• پروڈکٹ: ${product.name}\n`;
-    msg += `• کوڈ: ${code}\n`;
-    if (color) msg += `• رنگ: ${color}\n`;
-    if (size) msg += `• تفصیل: ${size}\n`;
+    let msg = `Hello Tariq Optical Centre!\nI would like to inquire about this product:\n\n`;
+    msg += `• Product: ${product.name}\n`;
+    msg += `• Code: ${code}\n`;
+    if (color) msg += `• Color: ${color}\n`;
+    if (size) msg += `• Details: ${size}\n`;
     if (product.price > 0) {
-      msg += `• دکھائی گئی قیمت: Rs ${product.price}\n`;
+      msg += `• Listed Price: Rs ${product.price}\n`;
     } else {
-      msg += `• قیمت: برائے مہربانی قیمت اور دستیابی سے آگاہ فرمائیں۔\n`;
+      msg += `• Price: Please share the price and availability.\n`;
     }
-    msg += `\nشکریہ!`;
+    msg += `\nThank you!`;
 
     const url = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
@@ -1163,7 +1162,7 @@
     e.preventDefault();
 
     if (state.cart.length === 0 && !state.prescriptionImage) {
-      alert('برائے مہربانی پہلے کوئی چشمہ یا فریم منتخب کریں یا اپنے آنکھوں کا کارڈ اپلوڈ فرمائیں!');
+      alert('Please select a product or upload your prescription card first!');
       return;
     }
 
@@ -1208,16 +1207,7 @@
     if (!isValid) return;
 
     // Build the formatted WhatsApp order message
-    // Layout Requirement:
-    // السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔
-    // 1. فریم – کوڈ F-101
-    //    رنگ: کالا | سائز: 52-18-140
-    //    تعداد: 2 × Rs 1500 = Rs 3000
-    // ...
-    // کل رقم: Rs <total>
-    // نام: ... / فون: ... / پتہ: ... / نوٹ: ...
-
-    let msg = `السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔\n\n`;
+    let msg = `Hello! I would like to place an order with Tariq Optical Centre:\n\n`;
 
     let totalNumeric = 0;
     let hasUnpriced = false;
@@ -1226,7 +1216,7 @@
       state.cart.forEach((item, index) => {
         const lineNum = index + 1;
         const code = item.code || 'N/A';
-        const color = item.specs?.color || 'عام';
+        const color = item.specs?.color || 'Standard';
         const size = item.specs?.size || item.specs?.shape || item.specs?.coating || '';
         const linePrice = item.price > 0 ? (item.price * item.qty) : 0;
         if (item.price > 0) {
@@ -1235,36 +1225,37 @@
           hasUnpriced = true;
         }
 
-        msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `${lineNum}. ${item.name} – Code: ${code}\n`;
+        msg += `   Color: ${color}${size ? ` | Details: ${size}` : ''}\n`;
         if (item.price > 0) {
-          msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
+          msg += `   Qty: ${item.qty} × Rs ${item.price.toLocaleString('en-US')} = Rs ${linePrice.toLocaleString('en-US')}\n\n`;
         } else {
-          msg += `   تعداد: ${item.qty} (قیمت رابطہ پر طے ہوگی)\n\n`;
+          msg += `   Qty: ${item.qty} (Price on inquiry)\n\n`;
         }
       });
 
       msg += `------------------------------\n`;
       if (totalNumeric > 0) {
-        msg += `کل رقم: Rs ${totalNumeric}${hasUnpriced ? ' (+ بغیر قیمت والے آئٹمز کی قیمت رابطہ پر)' : ''}\n`;
+        msg += `Total Amount: Rs ${totalNumeric.toLocaleString('en-US')}${hasUnpriced ? ' (+ unquoted items to be confirmed)' : ''}\n`;
       } else {
-        msg += `کل رقم: رابطہ پر طے ہوگی\n`;
+        msg += `Total Amount: To be confirmed on WhatsApp\n`;
       }
     } else {
-      msg += `(گاہک نے فریم و لینز کے انتخاب اور مشورے کے لیے نسخہ / کارڈ منسلک کیا ہے)\n`;
+      msg += `(Customer attached an eye prescription/card for lens selection and advice)\n`;
     }
 
     if (state.prescriptionImage) {
       msg += `------------------------------\n`;
-      msg += `📋 آنکھوں کا کارڈ / نسخہ: منسلک تصویر ساتھ بھیجی جا رہی ہے\n`;
+      msg += `📋 Eye Prescription Card: Attached photo being sent with order\n`;
       msg += `------------------------------\n`;
     }
 
-    msg += `نام: ${nameInput.value.trim()}\n`;
-    msg += `فون: ${phoneInput.value.trim()}\n`;
-    msg += `پتہ: ${addressInput.value.trim()}\n`;
+    msg += `Customer Details:\n`;
+    msg += `Name: ${nameInput.value.trim()}\n`;
+    msg += `Phone: ${phoneInput.value.trim()}\n`;
+    msg += `Delivery Address: ${addressInput.value.trim()}\n`;
     if (noteInput && noteInput.value.trim()) {
-      msg += `نوٹ: ${noteInput.value.trim()}\n`;
+      msg += `Notes / Prescription: ${noteInput.value.trim()}\n`;
     }
 
     // Open WhatsApp
@@ -1273,7 +1264,7 @@
     if (state.prescriptionFile && navigator.canShare && navigator.canShare({ files: [state.prescriptionFile] })) {
       navigator.share({
         files: [state.prescriptionFile],
-        title: 'طارق آپٹیکل سنٹر آرڈر',
+        title: 'Tariq Optical Centre Order',
         text: msg
       }).then(() => {
         if (dom.orderSuccessCard) {
@@ -1303,7 +1294,7 @@
     e.preventDefault();
 
     if (state.cart.length === 0 && !state.prescriptionImage) {
-      alert('برائے مہربانی پہلے کوئی چشمہ یا فریم منتخب کریں یا اپنے آنکھوں کا کارڈ اپلوڈ فرمائیں!');
+      alert('Please select a product or upload your prescription card first!');
       return;
     }
 
@@ -1344,7 +1335,7 @@
 
     if (!isValid) return;
 
-    let msg = `السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔\n\n`;
+    let msg = `Hello! I would like to place an order with Tariq Optical Centre:\n\n`;
 
     let totalNumeric = 0;
     let hasUnpriced = false;
@@ -1353,7 +1344,7 @@
       state.cart.forEach((item, index) => {
         const lineNum = index + 1;
         const code = item.code || 'N/A';
-        const color = item.specs?.color || 'عام';
+        const color = item.specs?.color || 'Standard';
         const size = item.specs?.size || item.specs?.shape || item.specs?.coating || '';
         const linePrice = item.price > 0 ? (item.price * item.qty) : 0;
         if (item.price > 0) {
@@ -1362,36 +1353,37 @@
           hasUnpriced = true;
         }
 
-        msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `${lineNum}. ${item.name} – Code: ${code}\n`;
+        msg += `   Color: ${color}${size ? ` | Details: ${size}` : ''}\n`;
         if (item.price > 0) {
-          msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
+          msg += `   Qty: ${item.qty} × Rs ${item.price.toLocaleString('en-US')} = Rs ${linePrice.toLocaleString('en-US')}\n\n`;
         } else {
-          msg += `   تعداد: ${item.qty} (قیمت رابطہ پر طے ہوگی)\n\n`;
+          msg += `   Qty: ${item.qty} (Price on inquiry)\n\n`;
         }
       });
 
       msg += `------------------------------\n`;
       if (totalNumeric > 0) {
-        msg += `کل رقم: Rs ${totalNumeric}${hasUnpriced ? ' (+ بغیر قیمت والے آئٹمز کی قیمت رابطہ پر)' : ''}\n`;
+        msg += `Total Amount: Rs ${totalNumeric.toLocaleString('en-US')}${hasUnpriced ? ' (+ unquoted items to be confirmed)' : ''}\n`;
       } else {
-        msg += `کل رقم: رابطہ پر طے ہوگی\n`;
+        msg += `Total Amount: To be confirmed on WhatsApp\n`;
       }
     } else {
-      msg += `(گاہک نے فریم و لینز کے انتخاب اور مشورے کے لیے نسخہ / کارڈ منسلک کیا ہے)\n`;
+      msg += `(Customer attached an eye prescription/card for lens selection and advice)\n`;
     }
 
     if (state.prescriptionImage) {
       msg += `------------------------------\n`;
-      msg += `📋 آنکھوں کا کارڈ / نسخہ: منسلک تصویر ساتھ بھیجی جا رہی ہے\n`;
+      msg += `📋 Eye Prescription Card: Attached photo being sent with order\n`;
       msg += `------------------------------\n`;
     }
 
-    msg += `نام: ${nameInput.value.trim()}\n`;
-    msg += `فون: ${phoneInput.value.trim()}\n`;
-    msg += `پتہ: ${addressInput.value.trim()}\n`;
+    msg += `Customer Details:\n`;
+    msg += `Name: ${nameInput.value.trim()}\n`;
+    msg += `Phone: ${phoneInput.value.trim()}\n`;
+    msg += `Delivery Address: ${addressInput.value.trim()}\n`;
     if (noteInput && noteInput.value.trim()) {
-      msg += `نوٹ: ${noteInput.value.trim()}\n`;
+      msg += `Notes / Prescription: ${noteInput.value.trim()}\n`;
     }
 
     const waUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -1399,7 +1391,7 @@
     if (state.prescriptionFile && navigator.canShare && navigator.canShare({ files: [state.prescriptionFile] })) {
       navigator.share({
         files: [state.prescriptionFile],
-        title: 'طارق آپٹیکل سنٹر آرڈر',
+        title: 'Tariq Optical Centre Order',
         text: msg
       }).then(() => {
         if (dom.modalOrderSuccess) dom.modalOrderSuccess.style.display = 'block';
@@ -1473,7 +1465,7 @@
     const product = state.filteredProducts[index];
     if (!product || !dom.lightboxBody) return;
 
-    const isInStock = product.inStock !== false && product.specs?.stock !== 'ختم ہے';
+    const isInStock = product.inStock !== false && product.specs?.stock !== 'Out of Stock';
     const cartItem = state.cart.find(item => item.id === product.id);
     const cartQty = cartItem ? cartItem.qty : 0;
 
@@ -1492,30 +1484,30 @@
             ${product.nameEn ? `<span style="display:block; font-size:1.02rem; font-weight:600; color:var(--brass-dark); margin-top:0.25rem;" dir="ltr">${escapeHtml(product.nameEn)}</span>` : ''}
           </h2>
           <div style="margin-bottom:0.75rem;">
-            <span class="product-code-tag"><bdi>کوڈ:</bdi> <bdi class="num" dir="ltr">${escapeHtml(product.code || product.specs?.code || 'N/A')}</bdi></span>
+            <span class="product-code-tag"><bdi>Code:</bdi> <bdi class="num" dir="ltr">${escapeHtml(product.code || product.specs?.code || 'N/A')}</bdi></span>
           </div>
 
           ${renderSpecsTable(product)}
 
           <div style="margin: 0.85rem 0;">
             <span class="availability-badge ${isInStock ? 'badge-in-stock' : 'badge-out-of-stock'}">
-              ${isInStock ? '● موجود ہے' : '✕ ختم ہے'}
+              ${isInStock ? '● In Stock' : '✕ Out of Stock'}
             </span>
           </div>
 
           <div class="price-box">
             ${product.price > 0 ? `
-              <div class="price-main"><span class="price-currency">روپے</span> <span class="num" dir="ltr">${Number(product.price).toLocaleString('en-US')}</span></div>
-              <span class="price-tag-sub">معیاری ریٹ</span>
+              <div class="price-main"><span class="price-currency">Rs.</span> <span class="num" dir="ltr">${Number(product.price).toLocaleString('en-US')}</span></div>
+              <span class="price-tag-sub">Standard Rate</span>
             ` : `
-              <div class="price-main price-ask">💬 قیمت واٹس ایپ پر پوچھیں</div>
+              <div class="price-main price-ask">💬 Inquire Price on WhatsApp</div>
             `}
           </div>
 
           <div class="card-actions" style="margin-top:1.25rem;">
             ${renderCardActionButton(product, cartQty, isInStock)}
             <button type="button" class="btn btn-wa" id="lb-ask-wa" style="width:100%;">
-              💬 واٹس ایپ پر اس پروڈکٹ کا پوچھیں
+              💬 Inquire about this product on WhatsApp
             </button>
           </div>
         </div>

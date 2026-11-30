@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ایڈمن پینل | طارق آپٹیکل سنٹر</title>
-  <meta name="description" content="طارق آپٹیکل سنٹر کا جدید ایڈمن پورٹل - مصنوعات، قیمتیں، اور اسٹاک مینجمنٹ" />
+  <title>Admin Portal | Tariq Optical Centre</title>
+  <meta name="description" content="Tariq Optical Centre Management Portal - Products, Pricing, and Stock Control" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👓</text></svg>" />
 
-  <!-- Google Fonts: Inter & Noto Nastaliq Urdu -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS Client (v2) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- Admin Styles -->
-  <link rel="stylesheet" href="css/admin.css?v=20261124_1545" />
+  <link rel="stylesheet" href="css/admin.css?v=20261130_en" />
 </head>
 <body>
 
@@ -26,30 +26,30 @@
       <div class="brand-wrapper">
         <div class="brand-logo">👓</div>
         <div class="brand-info">
-          <h1>طارق آپٹیکل سنٹر</h1>
-          <span>ایڈمن کنٹرول پورٹل (Supabase Cloud)</span>
+          <h1>Tariq Optical Centre</h1>
+          <span>Admin Management Portal (Supabase Cloud)</span>
         </div>
       </div>
 
       <div class="header-actions">
         <div id="connectionStatusBadge" class="user-badge">
           <span id="connectionDot" class="status-dot offline"></span>
-          <span id="connectionText">غیر منسلک</span>
+          <span id="connectionText">Disconnected</span>
         </div>
 
         <div id="userBadge" class="user-badge" style="display: none;">
           <span>👤</span>
-          <span id="userEmailText" class="ltr-text">admin@tariqoptical.com</span>
+          <span id="userEmailText" class="ltr-text">admin@tariqoptical.pk</span>
         </div>
 
-        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" title="ویب سائٹ نئے ٹیب میں کھولیں">
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" title="Open public catalog in new tab">
           <span>🌐</span>
-          <span>لائیو ویب سائٹ</span>
+          <span>Live Storefront</span>
         </a>
 
         <button id="btnLogout" class="btn btn-danger btn-sm" style="display: none;">
           <span>🚪</span>
-          <span>لاگ آؤٹ</span>
+          <span>Logout</span>
         </button>
       </div>
     </div>
@@ -62,34 +62,34 @@
     <section id="loginSection" class="auth-wrapper">
       <div class="auth-card">
         <div class="auth-icon">🔐</div>
-        <h2>ایڈمن لاگ ان (Admin Login)</h2>
-        <p>طارق آپٹیکل کی مصنوعات، قیمتیں اور اسٹاک تبدیل کرنے کے لیے لاگ ان کریں۔</p>
+        <h2>Admin Sign In</h2>
+        <p>Sign in to manage Tariq Optical products, prices, and stock inventory.</p>
 
         <form id="loginForm">
           <div class="form-group">
-            <label for="loginEmail">ای میل ایڈریس (Admin Email)</label>
-            <input type="email" id="loginEmail" class="form-control ltr-text" placeholder="tariqaliaziz1992@gmail.com" value="tariqaliaziz1992@gmail.com" required autocomplete="email" />
+            <label for="loginEmail">Admin Email</label>
+            <input type="email" id="loginEmail" class="form-control ltr-text" placeholder="admin@tariqoptical.pk" value="tariqaliaziz1992@gmail.com" required autocomplete="email" />
           </div>
 
           <div class="form-group">
-            <label for="loginPassword">پاس ورڈ (Password)</label>
+            <label for="loginPassword">Password</label>
             <input type="password" id="loginPassword" class="form-control ltr-text" placeholder="••••••••" required autocomplete="current-password" autofocus />
           </div>
 
           <div id="loginAlert" style="display: none; padding: 0.6rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.85rem;" class="btn-danger"></div>
 
           <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width: 100%;">
-            <span>لاگ ان کریں (Login)</span>
+            <span>Sign In</span>
           </button>
         </form>
 
         <p style="margin-top: 1.25rem; font-size: 0.775rem; color: var(--text-muted);">
-          سیکیور کلاؤڈ تصدیق بذریعہ Supabase Auth
+          Secure cloud authentication via Supabase Auth
         </p>
       </div>
     </section>
 
-    <!-- 3. DASHBOARD: Authenticated Admin View -->
+    <!-- DASHBOARD: Authenticated Admin View -->
     <section id="dashboardSection" style="display: none;">
 
       <!-- Quick Metrics Grid -->
@@ -97,7 +97,7 @@
         <div class="stat-card">
           <div class="stat-icon">📦</div>
           <div class="stat-info">
-            <h3>کل مصنوعات</h3>
+            <h3>Total Products</h3>
             <div id="statTotal" class="stat-number gold">0</div>
           </div>
         </div>
@@ -105,7 +105,7 @@
         <div class="stat-card">
           <div class="stat-icon">🟢</div>
           <div class="stat-info">
-            <h3>اسٹاک میں موجود (لائیو)</h3>
+            <h3>In Stock (Live)</h3>
             <div id="statInStock" class="stat-number emerald">0</div>
           </div>
         </div>
@@ -113,7 +113,7 @@
         <div class="stat-card">
           <div class="stat-icon">🔴</div>
           <div class="stat-info">
-            <h3>ختم / پوشیدہ (Hidden)</h3>
+            <h3>Hidden / Out of Stock</h3>
             <div id="statOutOfStock" class="stat-number rose">0</div>
           </div>
         </div>
@@ -121,7 +121,7 @@
         <div class="stat-card">
           <div class="stat-icon">👓</div>
           <div class="stat-info">
-            <h3>فریمز</h3>
+            <h3>Frames</h3>
             <div id="statFrames" class="stat-number">0</div>
           </div>
         </div>
@@ -129,7 +129,7 @@
         <div class="stat-card">
           <div class="stat-icon">🕶️</div>
           <div class="stat-info">
-            <h3>دھوپ کے چشمے</h3>
+            <h3>Sunglasses</h3>
             <div id="statSun" class="stat-number">0</div>
           </div>
         </div>
@@ -137,7 +137,7 @@
         <div class="stat-card">
           <div class="stat-icon">👁️</div>
           <div class="stat-info">
-            <h3>کانٹیکٹ لینزز</h3>
+            <h3>Contact Lenses</h3>
             <div id="statContact" class="stat-number">0</div>
           </div>
         </div>
@@ -145,7 +145,7 @@
         <div class="stat-card">
           <div class="stat-icon">🔍</div>
           <div class="stat-info">
-            <h3>نظر کے شیشے</h3>
+            <h3>Prescription Lenses</h3>
             <div id="statLens" class="stat-number">0</div>
           </div>
         </div>
@@ -155,27 +155,27 @@
       <div id="categoryPills" class="category-pills">
         <button class="cat-pill active" data-cat="all">
           <span>✨</span>
-          <span>تمام مصنوعات</span>
+          <span>All Products</span>
           <span class="badge" id="pillBadgeAll">0</span>
         </button>
         <button class="cat-pill" data-cat="frame">
           <span>👓</span>
-          <span>فریمز</span>
+          <span>Frames</span>
           <span class="badge" id="pillBadgeFrame">0</span>
         </button>
         <button class="cat-pill" data-cat="sun">
           <span>🕶️</span>
-          <span>دھوپ کے چشمے</span>
+          <span>Sunglasses</span>
           <span class="badge" id="pillBadgeSun">0</span>
         </button>
         <button class="cat-pill" data-cat="contact">
           <span>👁️</span>
-          <span>کانٹیکٹ لینز</span>
+          <span>Contact Lenses</span>
           <span class="badge" id="pillBadgeContact">0</span>
         </button>
         <button class="cat-pill" data-cat="lens">
           <span>🔍</span>
-          <span>نظر کے شیشے</span>
+          <span>Prescription Lenses</span>
           <span class="badge" id="pillBadgeLens">0</span>
         </button>
       </div>
@@ -184,32 +184,32 @@
       <div class="toolbar-card">
         <div class="toolbar-filters">
           <div class="search-box">
-            <input type="text" id="searchInput" class="form-control" placeholder="کوڈ، نام، برانڈ یا ماڈل تلاش کریں..." />
+            <input type="text" id="searchInput" class="form-control" placeholder="Search code, title, brand or model..." />
             <span class="search-icon">🔍</span>
           </div>
 
           <select id="stockFilter" class="form-control" style="width: auto;">
-            <option value="all">تمام اسٹاک اسٹیٹس</option>
-            <option value="in_stock">صرف موجود (In Stock)</option>
-            <option value="out_of_stock">صرف پوشیدہ / ختم (Hidden)</option>
+            <option value="all">All Stock Statuses</option>
+            <option value="in_stock">In Stock (Live)</option>
+            <option value="out_of_stock">Hidden / Out of Stock</option>
           </select>
 
           <select id="sortFilter" class="form-control" style="width: auto;">
-            <option value="id_asc">ترتیب: نمبر وار (ID)</option>
-            <option value="price_asc">قیمت: کم سے زیادہ</option>
-            <option value="price_desc">قیمت: زیادہ سے کم</option>
-            <option value="code_asc">کوڈ وار (Code)</option>
-            <option value="newest">تازہ ترین پہلے</option>
+            <option value="id_asc">Sort: ID (Ascending)</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="code_asc">Code (A-Z)</option>
+            <option value="newest">Featured & Newest First</option>
           </select>
         </div>
 
         <div class="toolbar-actions">
           <button id="btnOpenAddModal" class="btn btn-primary">
             <span>➕</span>
-            <span>نیا پروڈکٹ</span>
+            <span>Add Product</span>
           </button>
 
-          <button id="btnRefresh" class="btn btn-secondary btn-icon" title="ری فریش">
+          <button id="btnRefresh" class="btn btn-secondary btn-icon" title="Refresh Catalog">
             <span>🔃</span>
           </button>
         </div>
@@ -220,19 +220,19 @@
         <table class="admin-table">
           <thead>
             <tr>
-              <th style="width: 70px;">تصویر</th>
-              <th style="width: 110px;">کوڈ</th>
-              <th>نام اور تفصیل</th>
-              <th style="width: 150px;">کیٹیگری / ذیلی قسم</th>
-              <th style="width: 140px;">قیمت (PKR)</th>
-              <th style="width: 150px;">اسٹاک کنٹرول (Show/Hide)</th>
-              <th style="width: 120px; text-align: center;">ایکشنز</th>
+              <th style="width: 70px;">Photo</th>
+              <th style="width: 110px;">Code</th>
+              <th>Product Title & Specs</th>
+              <th style="width: 160px;">Category / Subcategory</th>
+              <th style="width: 140px;">Price (PKR)</th>
+              <th style="width: 160px;">Stock Control</th>
+              <th style="width: 120px; text-align: center;">Actions</th>
             </tr>
           </thead>
           <tbody id="productsTableBody">
             <tr>
               <td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">
-                ڈیٹا لوڈ ہو رہا ہے...
+                Loading catalog data...
               </td>
             </tr>
           </tbody>
@@ -242,15 +242,15 @@
       <!-- Products Mobile Cards View (Mobile) -->
       <div id="mobileCardsContainer" class="mobile-cards-container mobile-only">
         <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
-          ڈیٹا لوڈ ہو رہا ہے...
+          Loading catalog data...
         </div>
       </div>
 
       <!-- Empty State -->
       <div id="emptyState" style="display: none; text-align: center; padding: 3rem 1rem;">
         <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔍</div>
-        <h3 style="color: var(--text-muted); margin-bottom: 0.5rem;">کوئی پروڈکٹ نہیں ملی</h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">اپنا سرچ فلٹر تبدیل کر کے دوبارہ کوشش کریں۔</p>
+        <h3 style="color: var(--text-muted); margin-bottom: 0.5rem;">No products found</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Try adjusting your search query or filter selections.</p>
       </div>
 
     </section>
@@ -263,7 +263,7 @@
   <div id="productModal" class="modal-backdrop">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 id="modalTitle">➕ نیا پروڈکٹ شامل کریں</h3>
+        <h3 id="modalTitle">➕ Add New Product</h3>
         <button type="button" class="btn btn-secondary btn-sm close-modal-btn">&times;</button>
       </div>
 
@@ -274,56 +274,56 @@
           <!-- Category & Subcategory -->
           <div class="form-row-2">
             <div class="form-group">
-              <label for="prodCat">کیٹیگری (Category) *</label>
+              <label for="prodCat">Category *</label>
               <select id="prodCat" class="form-control" required>
-                <option value="frame">فریم (Frame)</option>
-                <option value="sun">دھوپ کے چشمے (Sun)</option>
-                <option value="contact">کانٹیکٹ لینز (Contact)</option>
-                <option value="lens">نظر کے شیشے (Lens)</option>
+                <option value="frame">Frames (Glasses)</option>
+                <option value="sun">Sunglasses</option>
+                <option value="contact">Contact Lenses</option>
+                <option value="lens">Prescription Lenses</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="prodType">ذیلی قسم (Subcategory) *</label>
+              <label for="prodType">Subcategory / Shape *</label>
               <select id="prodType" class="form-control" required>
                 <!-- Populated dynamically via JS -->
               </select>
-              <input type="text" id="prodTypeCustom" class="form-control" placeholder="یہاں نئی قسم یا برانڈ لکھیں..." style="display: none; margin-top: 0.4rem;" />
+              <input type="text" id="prodTypeCustom" class="form-control" placeholder="Enter custom subcategory or brand..." style="display: none; margin-top: 0.4rem;" />
             </div>
           </div>
 
           <!-- Code, Price, and Stock Status -->
           <div class="form-row-3">
             <div class="form-group">
-              <label for="prodCode">ماڈل کوڈ (Code) *</label>
-              <input type="text" id="prodCode" class="form-control ltr-text" placeholder="F-206 / S-215" required />
+              <label for="prodCode">Model Code *</label>
+              <input type="text" id="prodCode" class="form-control ltr-text" placeholder="e.g. F-101 / S-201" required />
             </div>
 
             <div class="form-group">
-              <label for="prodPrice">قیمت (Price in PKR) *</label>
-              <input type="number" id="prodPrice" class="form-control ltr-text" placeholder="2250" min="0" required />
+              <label for="prodPrice">Price (PKR) *</label>
+              <input type="number" id="prodPrice" class="form-control ltr-text" placeholder="1450" min="0" required />
             </div>
 
             <div class="form-group">
-              <label for="prodInStock">اسٹاک حالت (Stock)</label>
+              <label for="prodInStock">Stock Visibility</label>
               <select id="prodInStock" class="form-control">
-                <option value="true">موجود ہے</option>
-                <option value="false">پوشیدہ / ختم</option>
+                <option value="true">In Stock (Live)</option>
+                <option value="false">Hidden / Out of Stock</option>
               </select>
             </div>
           </div>
 
           <!-- Product Name / Title -->
           <div class="form-group">
-            <label for="prodName">پروڈکٹ کا نام و ماڈل (Product Name & Model) *</label>
-            <input type="text" id="prodName" class="form-control" placeholder="مثال: TR. Porsche Tr87011 یا Hermes B2 Black" required />
+            <label for="prodName">Product Title & Brand *</label>
+            <input type="text" id="prodName" class="form-control" placeholder="e.g. MK Classic Frame or Ray-Ban Wayfarer" required />
           </div>
 
           <!-- Category Specific Necessary Specs Only -->
           <div class="specs-section" style="margin-top: 0.5rem; margin-bottom: 1rem;">
             <div class="specs-section-title">
               <span>👓</span>
-              <span id="specsCategoryTitle">ضروری تفصیلات (Product Details)</span>
+              <span id="specsCategoryTitle">Technical Specifications</span>
             </div>
             <div id="dynamicSpecsContainer" class="form-row-2">
               <!-- Dynamically populated based on category -->
@@ -332,16 +332,16 @@
 
           <!-- Image Upload -->
           <div class="form-group">
-            <label>پروڈکٹ کی تصویر (Product Photo) *</label>
+            <label>Product Photo *</label>
             <div class="image-upload-wrapper" id="imageUploadWrapper" style="padding: 0.75rem;">
               <input type="file" id="prodImageFile" accept="image/*" style="display: none;" />
               <img id="modalImagePreview" class="image-preview" alt="Preview" style="max-height: 110px;" />
               <div id="imagePlaceholder">
                 <span style="font-size: 1.8rem;">📸</span>
                 <p style="font-size: 0.85rem; color: var(--gold); margin-top: 0.25rem;">
-                  تصویر منتخب کرنے کے لیے یہاں کلک کریں
+                  Click here to select product photo
                 </p>
-                <span style="font-size: 0.725rem; color: var(--text-muted);">خودکار طور پر سپابیس میں اپلوڈ ہو جائے گی</span>
+                <span style="font-size: 0.725rem; color: var(--text-muted);">Uploaded automatically to Supabase Cloud Storage</span>
               </div>
             </div>
             <input type="hidden" id="prodImageUrl" />
@@ -350,9 +350,9 @@
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary close-modal-btn">منسوخ کریں</button>
+          <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
           <button type="submit" id="btnSaveProduct" class="btn btn-primary">
-            <span>💾 محفوظ کریں</span>
+            <span>💾 Save Product</span>
           </button>
         </div>
       </form>
@@ -363,19 +363,19 @@
   <div id="deleteModal" class="modal-backdrop">
     <div class="modal-content" style="max-width: 420px; text-align: center;">
       <div class="modal-header">
-        <h3 style="color: var(--rose);">🗑️ پروڈکٹ ڈیلیٹ کی تصدیق</h3>
+        <h3 style="color: var(--rose);">🗑️ Confirm Delete</h3>
         <button type="button" class="btn btn-secondary btn-sm close-modal-btn">&times;</button>
       </div>
       <div class="modal-body">
         <div style="font-size: 3rem; margin-bottom: 0.5rem;">⚠️</div>
         <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-          کیا آپ واقعی <strong id="deleteProdName" style="color: var(--gold);"></strong> کو ڈیلیٹ کرنا چاہتے ہیں؟
+          Are you sure you want to permanently delete <strong id="deleteProdName" style="color: var(--gold);"></strong>?
         </p>
-        <p style="font-size: 0.8rem; color: var(--rose);">یہ عمل واپس نہیں لایا جا سکے گا۔</p>
+        <p style="font-size: 0.8rem; color: var(--rose);">This action cannot be undone.</p>
       </div>
       <div class="modal-footer" style="justify-content: center;">
-        <button type="button" class="btn btn-secondary close-modal-btn">نہیں، واپس جائیں</button>
-        <button type="button" id="btnConfirmDelete" class="btn btn-danger">ہاں، ڈیلیٹ کریں</button>
+        <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+        <button type="button" id="btnConfirmDelete" class="btn btn-danger">Yes, Delete</button>
       </div>
     </div>
   </div>
@@ -384,7 +384,7 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Scripts -->
-  <script src="js/config.js?v=20261124_1515"></script>
-  <script src="js/admin.js?v=20261124_1515"></script>
+  <script src="js/config.js?v=20261130_en"></script>
+  <script src="js/admin.js?v=20261130_en"></script>
 </body>
 </html>

@@ -11,5 +11,5 @@
     <path d="M 15 35 L 0 30"/>
     <path d="M 265 35 L 280 30"/>
   </g>
-  <text x="50%" y="225" font-family="'Noto Naskh Arabic', sans-serif" font-size="16" fill="#5B7276" text-anchor="middle">تصویر دستیاب نہیں ہے</text>
+  <text x="50%" y="225" font-family="'Inter', sans-serif" font-size="16" fill="#5B7276" text-anchor="middle">Image Not Available</text>
 </svg>

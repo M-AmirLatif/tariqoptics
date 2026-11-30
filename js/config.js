@@ -1,216 +1,216 @@
 /**
- * طارق آپٹیکل سنٹر (Tariq Optical Centre) - مرکزی ترتیبات (Master Configuration)
- * دکان کی تمام معلومات یہاں سے آسانی سے تبدیل کی جا سکتی ہیں۔
+ * Tariq Optical Centre - Master Configuration
+ * All business details, contact information, categories, and specifications map.
  */
 
 const SHOP_CONFIG = {
-  // کاروباری معلومات (Business Info)
-  shopNameUrdu: "طارق آپٹیکل سنٹر",
+  // Business Info
+  shopName: "Tariq Optical Centre",
+  shopNameUrdu: "Tariq Optical Centre",
   shopNameEnglish: "Tariq Optical Centre",
-  ownerName: "طارق عزیز",
+  ownerName: "Tariq Aziz",
   ownerNameEnglish: "Tariq Aziz",
-  tagline: "ہر قسم کے خوبصورت فریم، لینز اور دھوپ کے چشمے دستیاب ہیں۔",
-  shortDesc: "قصور میں آنکھوں کے نمبر والے چشموں، فینسی فریمز اور معیاری لینز کا بااعتماد مرکز۔",
+  tagline: "Premium Eyewear, Prescription Glasses & Contact Lenses in Kasur",
+  shortDesc: "Kasur's trusted center for prescription glasses, designer frames, and premium contact lenses.",
 
-  // رابطہ اور فون نمبرز (Contact & Phones)
+  // Contact & Phones
   primaryPhone: "0308-4454785",
   secondaryPhone: "0319-4309408",
   primaryPhoneRaw: "03084454785",
   secondaryPhoneRaw: "03194309408",
   
-  // واٹس ایپ نمبر آرڈرز کے لیے (WhatsApp Number for orders - no +)
+  // WhatsApp Number for orders (Country code 92, no leading +)
   whatsappNumber: "923084454785",
   
-  // سپابیس ڈیٹا بیس ترتیبات (Supabase Configuration)
-  // ایڈمن پینل اور لائیو کیٹلاگ کے لیے اپنی سپابیس کی معلومات درج کریں
+  // Supabase Configuration
   supabase: {
     url: "https://iwtpzgkxdrjgoalpvcyu.supabase.co",
     anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3dHB6Z2t4ZHJqZ29hbHB2Y3l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MDU0NTcsImV4cCI6MjExMTA4MTQ1N30.B7KwtbDuY97oOR-Qt-pPRJ9wFKie4i9y-54bX7A0XvE"
   },
   
-  // پتہ اور لوکیشن (Address & Location)
-  addressUrdu: "نیاز بازار، قصور، پنجاب، پاکستان",
+  // Address & Location
+  address: "Niaz Bazar, Kasur, Punjab, Pakistan",
+  addressUrdu: "Niaz Bazar, Kasur, Punjab, Pakistan",
   addressEnglish: "Niaz Bazar, Kasur, Punjab, Pakistan",
-  city: "قصور (Kasur)",
+  city: "Kasur, Punjab",
   mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=Niaz+Bazar+Kasur",
   
-  // دکان کے اوقات (Store Timings)
+  // Store Timings
   timings: {
-    days: "پیر تا اتوار (تمام دن کھلا ہے)",
-    hours: "صبح 9:00 بجے تا رات 9:00 بجے",
+    days: "Monday to Sunday (Open 7 Days)",
+    hours: "9:00 AM - 9:00 PM",
     opensAt: "09:00",
     closesAt: "21:00"
   },
 
-  // سوشل لنکس (Social Links)
+  // Social Links
   socialLinks: {
     whatsapp: "https://wa.me/923084454785",
     facebook: "https://facebook.com",
     instagram: "https://instagram.com"
   },
 
-  // کیٹیگریز (Categories Master Definition)
+  // Categories Master Definition
   categories: [
-    { id: "all", name: "تمام مصنوعات", icon: "✨" },
-    { id: "frame", name: "فریم", icon: "👓" },
-    { id: "sun", name: "دھوپ کے چشمے", icon: "🕶️" },
-    { id: "lens", name: "لینز", icon: "🔍" },
-    { id: "contact", name: "کانٹیکٹ لینز", icon: "👁️" }
+    { id: "all", name: "All Products", icon: "✨" },
+    { id: "frame", name: "Frames", icon: "👓" },
+    { id: "sun", name: "Sunglasses", icon: "🕶️" },
+    { id: "lens", name: "Prescription Lenses", icon: "🔍" },
+    { id: "contact", name: "Contact Lenses", icon: "👁️" }
   ],
 
-  // ذیلی کیٹیگریز (Subcategories Chips)
+  // Subcategories Chips
   subcategories: {
     frame: [
-      { id: "all", name: "سب فریم" },
-      { id: "چوکور", name: "چوکور (Rectangle/Square)" },
-      { id: "گول", name: "گول (Round)" },
-      { id: "کیٹ آئی", name: "کیٹ آئی (Cat-Eye)" },
-      { id: "بغیر فریم", name: "بغیر فریم (Rimless)" },
-      { id: "بچوں کے", name: "بچوں کے فریم" }
+      { id: "all", name: "All Frames" },
+      { id: "Rectangle", name: "Rectangle / Square" },
+      { id: "Round", name: "Round" },
+      { id: "Cat-Eye", name: "Cat-Eye" },
+      { id: "Rimless", name: "Rimless" },
+      { id: "Kids", name: "Kids Frames" }
     ],
     sun: [
-      { id: "all", name: "سب سن گلاسز" },
-      { id: "پروٹیکٹو", name: "پروٹیکٹو (100% UV)" },
-      { id: "اسٹائلش", name: "اسٹائلش لک (Stylish)" },
-      { id: "برانڈڈ", name: "برانڈڈ (Gucci, Hermes, YSL)" },
-      { id: "ویفیرر", name: "ویفیرر (Wayfarer)" }
+      { id: "all", name: "All Sunglasses" },
+      { id: "UV", name: "100% UV Protection" },
+      { id: "Stylish", name: "Stylish" },
+      { id: "Branded", name: "Branded (Gucci, Hermes, YSL)" },
+      { id: "Wayfarer", name: "Wayfarer" }
     ],
     lens: [
-      { id: "all", name: "سب لینز" },
-      { id: "سادہ", name: "سادہ / سنگل وژن" },
-      { id: "ہارڈ کوٹنگ (اینٹی اسکریچ)", name: "ہارڈ کوٹ" },
-      { id: "بلیو کٹ + فوٹو کرومک", name: "بلیو کٹ + دھوپ چھاؤں" },
-      { id: "فوٹو کرومک (دھوپ چھاؤں)", name: "فوٹو کرومک (Photochromic)" },
-      { id: "بلیو کٹ (Hard Multi Coating)", name: "اینٹی بلیو لائٹ" }
+      { id: "all", name: "All Lenses" },
+      { id: "Single Vision", name: "Single Vision" },
+      { id: "Hard Coat", name: "Hard Coat (Anti-Scratch)" },
+      { id: "Blue Cut + Photochromic", name: "Blue Cut + Photochromic" },
+      { id: "Photochromic", name: "Photochromic" },
+      { id: "Blue Cut", name: "Anti-Blue Light (HMC)" }
     ],
     contact: [
-      { id: "all", name: "سب کانٹیکٹ لینز" },
-      { id: "Bella", name: "بیلا (Bella)" },
-      { id: "Comfort", name: "کمفرٹ (Comfort)" },
-      { id: "Comfort. Toric", name: "کمفرٹ ٹورک (Toric)" },
-      { id: "Comfort By Pretty", name: "کمفرٹ بائے پریٹی (Pretty)" },
-      { id: "New Bio Transparent", name: "نیو بائیو ٹرانسپیرنٹ (Bio)" },
-      { id: "Adore", name: "ایڈور (Adore)" },
-      { id: "Vision 6", name: "ویژن 6 (Vision 6)" }
+      { id: "all", name: "All Contact Lenses" },
+      { id: "Bella", name: "Bella" },
+      { id: "Comfort", name: "Comfort" },
+      { id: "Toric", name: "Comfort Toric" },
+      { id: "Pretty", name: "Comfort By Pretty" },
+      { id: "New Bio", name: "New Bio Transparent" },
+      { id: "Adore", name: "Adore" },
+      { id: "Vision 6", name: "Vision 6" }
     ]
   },
 
-  // ماسٹر فیلڈ لیبل میپ فی کیٹیگری (Master Field-Label Map per category)
-  // کارڈ اور ڈیٹیل ویو میں قطاروں کی ترتیب اس لسٹ کے مطابق ہوگی
+  // Master Field-Label Map per category for card & detail views
   specsFieldOrder: {
     frame: [
-      { key: "code", label: "ماڈل کوڈ" },
-      { key: "brand", label: "برانڈ" },
-      { key: "color", label: "رنگ" },
-      { key: "gender", label: "کس کے لیے" },
-      { key: "material", label: "میٹریل" },
-      { key: "shape", label: "شکل" },
-      { key: "size", label: "سائز" },
-      { key: "weight", label: "وزن" },
-      { key: "flexible", label: "لچکدار" },
-      { key: "condition", label: "حالت" },
-      { key: "note", label: "اضافی معلومات" }
+      { key: "code", label: "Model Code" },
+      { key: "brand", label: "Brand" },
+      { key: "color", label: "Color" },
+      { key: "gender", label: "Gender" },
+      { key: "material", label: "Material" },
+      { key: "shape", label: "Shape" },
+      { key: "size", label: "Size" },
+      { key: "weight", label: "Weight" },
+      { key: "flexible", label: "Flexibility" },
+      { key: "condition", label: "Condition" },
+      { key: "note", label: "Additional Info" }
     ],
     sun: [
-      { key: "code", label: "ماڈل کوڈ" },
-      { key: "brand", label: "برانڈ" },
-      { key: "color", label: "فریم رنگ" },
-      { key: "gender", label: "کس کے لیے" },
-      { key: "lensColor", label: "شیشے کا رنگ" },
-      { key: "polarized", label: "پولرائزڈ" },
-      { key: "uv", label: "UV تحفظ" },
-      { key: "frameMaterial", label: "فریم میٹریل" },
-      { key: "shape", label: "شکل" },
-      { key: "size", label: "سائز" },
-      { key: "condition", label: "حالت" },
-      { key: "note", label: "اضافی معلومات" }
+      { key: "code", label: "Model Code" },
+      { key: "brand", label: "Brand" },
+      { key: "color", label: "Frame Color" },
+      { key: "gender", label: "Gender" },
+      { key: "lensColor", label: "Lens Color" },
+      { key: "polarized", label: "Polarized" },
+      { key: "uv", label: "UV Protection" },
+      { key: "frameMaterial", label: "Frame Material" },
+      { key: "shape", label: "Shape" },
+      { key: "size", label: "Size" },
+      { key: "condition", label: "Condition" },
+      { key: "note", label: "Additional Info" }
     ],
     lens: [
-      { key: "code", label: "ماڈل کوڈ" },
-      { key: "brand", label: "برانڈ" },
-      { key: "lensType", label: "قسم" },
-      { key: "material", label: "میٹریل" },
-      { key: "index", label: "انڈیکس" },
-      { key: "coating", label: "کوٹنگ" },
-      { key: "powerRange", label: "پاور کی حد" },
-      { key: "thickness", label: "موٹائی" },
-      { key: "pairNote", label: "پیکنگ" },
-      { key: "gender", label: "کس کے لیے" },
-      { key: "condition", label: "حالت" },
-      { key: "note", label: "اضافی معلومات" }
+      { key: "code", label: "Model Code" },
+      { key: "brand", label: "Brand" },
+      { key: "lensType", label: "Type" },
+      { key: "material", label: "Material" },
+      { key: "index", label: "Refractive Index" },
+      { key: "coating", label: "Coating" },
+      { key: "powerRange", label: "Power Range" },
+      { key: "thickness", label: "Thickness" },
+      { key: "pairNote", label: "Packaging" },
+      { key: "gender", label: "Gender" },
+      { key: "condition", label: "Condition" },
+      { key: "note", label: "Additional Info" }
     ],
     contact: [
-      { key: "code", label: "ماڈل کوڈ" },
-      { key: "brand", label: "برانڈ" },
-      { key: "subcat", label: "کلیکشن / برانڈ" },
-      { key: "powerRange", label: "پاور رینج" },
-      { key: "waterContent", label: "پانی کا تناسب (W.C)" },
-      { key: "baseCurve", label: "بیس کرو (B.C)" },
-      { key: "dia", label: "قطر (Dia)" },
-      { key: "cylinderPower", label: "سلنڈر پاور (Cyl)" },
-      { key: "axis", label: "ایکسس (Axis)" },
-      { key: "material", label: "میٹریل" },
-      { key: "schedule", label: "استعمال کی مدت" },
-      { key: "color", label: "رنگ / شیڈز" },
-      { key: "condition", label: "حالت" },
-      { key: "stock", label: "دستیابی" },
-      { key: "note", label: "اضافی تفصیلات" }
+      { key: "code", label: "Model Code" },
+      { key: "brand", label: "Brand" },
+      { key: "subcat", label: "Collection / Series" },
+      { key: "powerRange", label: "Power Range" },
+      { key: "waterContent", label: "Water Content (W.C)" },
+      { key: "baseCurve", label: "Base Curve (B.C)" },
+      { key: "dia", label: "Diameter (Dia)" },
+      { key: "cylinderPower", label: "Cylinder Power (Cyl)" },
+      { key: "axis", label: "Axis" },
+      { key: "material", label: "Material" },
+      { key: "schedule", label: "Wear Schedule" },
+      { key: "color", label: "Color / Shades" },
+      { key: "condition", label: "Condition" },
+      { key: "stock", label: "Availability" },
+      { key: "note", label: "Additional Details" }
     ]
   },
 
-  // اعتماد کے 4 نکات (Trust Strip Points)
+  // Trust Strip Points
   trustPoints: [
-    { icon: "🛡️", title: "اصلی اور معیاری مصنوعات", text: "ہمارے تمام فریم اور لینز پائیداری اور کوالٹی کے ضامن ہیں۔" },
-    { icon: "👓", title: "ہر قسم کے فریم اور لینز", text: "بچوں سے لے کر بڑوں تک، فینسی اور روزمرہ استعمال کے فریم۔" },
-    { icon: "🩺", title: "آنکھوں کے مشورے کی سہولت", text: "آپ کے نظر کے نمبر کے عین مطابق لینز لگانے کی پیشہ ورانہ رہنمائی۔" },
-    { icon: "📦", title: "قصور میں ہوم ڈلیوری", text: "قصور شہر میں بذریعہ رابطہ آرڈر گھر پر منگوانے کی آسانی۔" }
+    { icon: "🛡️", title: "100% Authentic & Premium", text: "All our frames and lenses come with guaranteed optical precision and durability." },
+    { icon: "👓", title: "Extensive Eyewear Range", text: "From kids to adults, explore modern, lightweight, designer, and rimless frames." },
+    { icon: "🩺", title: "Expert Optical Guidance", text: "Professional prescription consultation and precision lens fitting for your visual needs." },
+    { icon: "📦", title: "Home Delivery in Kasur", text: "Convenient home delivery across Kasur city and quick courier shipping across Pakistan." }
   ],
 
-  // آرڈر کا آسان طریقہ (How to order - 3 steps)
+  // How to order - 3 steps
   orderSteps: [
-    { step: 1, numUrdu: "۱", title: "چشمہ چنیں", text: "اپنی پسند کا فریم، سن گلاسز یا لینز سلیکٹ کریں۔" },
-    { step: 2, numUrdu: "۲", title: "نام اور پتہ لکھیں", text: "اپنا نام، موبائل نمبر اور مکمل پتہ فارم میں درج کریں۔" },
-    { step: 3, numUrdu: "۳", title: "واٹس ایپ پر بھیجیں", text: "ایک کلک سے آرڈر واٹس ایپ پر ارسال کریں اور کنفرمیشن حاصل کریں۔" }
+    { step: 1, numUrdu: "1", num: "1", title: "Choose Your Eyewear", text: "Select your preferred frames, sunglasses, or contact lenses from our catalog." },
+    { step: 2, numUrdu: "2", num: "2", title: "Enter Your Details", text: "Provide your name, phone number, and delivery address in the order form." },
+    { step: 3, numUrdu: "3", num: "3", title: "Send via WhatsApp", text: "Submit your order directly to our WhatsApp with one click for instant confirmation." }
   ],
 
-  // خدمات (Services)
+  // Services
   services: [
     {
       id: "consultation",
       icon: "👁️",
-      title: "آنکھوں کا مشورہ و رہنمائی",
-      desc: "آپ کے ڈاکٹر کے نسخے کے مطابق شیشوں کے صحیح سائز اور انڈیکس کے انتخاب میں مکمل رہنمائی۔"
+      title: "Prescription & Vision Consultation",
+      desc: "Expert guidance in selecting the ideal lens index, anti-reflective coating, and frame fit for your doctor's prescription."
     },
     {
       id: "fitting",
       icon: "🔧",
-      title: "فریم فٹنگ اور ایڈجسٹمنٹ",
-      desc: "چشمے کا چہرے پر ٹھیک نہ بیٹھنا یا ڈھیلا ہونا؟ ہم فریم کی درست ایڈجسٹمنٹ کرتے ہیں۔"
+      title: "Custom Frame Fitting & Adjustment",
+      desc: "Glasses slipping or feeling uneven? We offer precision temple alignment, tightening, and custom facial adjustments."
     },
     {
       id: "replacement",
       icon: "✨",
-      title: "لینز کی تبدیلی و اپگریڈ",
-      desc: "پرانے فریم میں نیا نمبر والا، اینٹی ریفلیکشن، یا بلو کٹ لینز تبدیل کروائیں۔"
+      title: "Lens Replacement & Upgrades",
+      desc: "Upgrade your favorite existing frames with new prescription lenses, Anti-Glare, Blue-Cut, or Photochromic optics."
     },
     {
       id: "repair",
       icon: "🛠️",
-      title: "چشمے کی فوری مرمت",
-      desc: "پیچ گرنا، نوز پیڈ بدلنا یا ڈنڈی کی ترتیب درست کرنے کی فوری سروس۔"
+      title: "Express Eyewear Repairs",
+      desc: "Instant repair service for loose screws, replacement nose pads, spring hinge adjustments, and frame realignment."
     }
   ],
 
-  // دکان اور مالک کا تعارف (About the shop & owner)
+  // About the shop & owner
   about: {
-    heading: "طارق آپٹیکل سنٹر کے بارے میں",
-    ownerTitle: "پروپرائیٹر: طارق عزیز",
-    text1: "طارق آپٹیکل سنٹر قصور کے معروف نیاز بازار میں واقع ہے جہاں ہم پچھلے کئی سالوں سے اپنے معزز گاہکوں کو دیدہ زیب فریمز، دھوپ کے چشمے، اور معیاری آپٹیکل لینز کی فراہمی میں پیش پیش ہیں۔",
-    text2: "ہمارا بنیادی مقصد یہ ہے کہ ہر گاہک کو اس کی ضرورت اور بجٹ کے مطابق بہترین چشمہ ملے، تاکہ ان کی بینائی محفوظ رہے اور وہ جدید فیشن سے بھی ہم آہنگ رہیں۔ ہم گاہکوں کے اعتماد کو اپنی اصل کمائی سمجھتے ہیں۔"
+    heading: "About Tariq Optical Centre",
+    ownerTitle: "Proprietor: Tariq Aziz",
+    text1: "Located in the historic Niaz Bazar of Kasur, Tariq Optical Centre has been proudly serving valued customers with high-quality eyeglasses, designer frames, sunglasses, and precision optical lenses for years.",
+    text2: "Our core mission is ensuring that every customer receives the ideal eyewear suited to their prescription, facial profile, and lifestyle. We pride ourselves on optical accuracy, premium build quality, and enduring customer trust."
   }
 };
 
-// فریزر تاکہ غیر ارادی تبدیلی نہ ہو
+// Freeze object to prevent unintended mutations
 if (typeof Object.freeze === 'function') {
   Object.freeze(SHOP_CONFIG);
 }

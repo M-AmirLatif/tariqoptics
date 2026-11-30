@@ -1,5 +1,5 @@
 /**
- * طارق آپٹیکل سنٹر (Tariq Optical Centre) - ایڈمن پورٹل لاجک
+ * Tariq Optical Centre - Admin Management Portal Logic (English / LTR)
  * Supabase CRUD Operations, Stock Toggle, Pricing Update, Storage & Auth
  */
 
@@ -103,7 +103,7 @@
   function initializeSupabase(url, key) {
     try {
       if (!window.supabase) {
-        showToast('Supabase SDK لوڈ نہیں ہو سکی۔ براہ کرم انٹرنیٹ کنکشن چیک کریں۔', 'error');
+        showToast('Supabase SDK failed to load. Please check your internet connection.', 'error');
         return;
       }
 
@@ -120,10 +120,10 @@
   function updateConnectionStatus(isConnected) {
     if (isConnected) {
       connectionDot.className = 'status-dot';
-      connectionText.textContent = 'منسلک ہے';
+      connectionText.textContent = 'Connected';
     } else {
       connectionDot.className = 'status-dot offline';
-      connectionText.textContent = 'غیر منسلک';
+      connectionText.textContent = 'Disconnected';
     }
   }
 
@@ -162,7 +162,7 @@
     e.preventDefault();
     loginAlert.style.display = 'none';
     btnLoginSubmit.disabled = true;
-    btnLoginSubmit.innerHTML = '<span>تصدیق ہو رہی ہے...</span>';
+    btnLoginSubmit.innerHTML = '<span>Verifying...</span>';
 
     const email = loginEmail.value.trim();
     const password = loginPassword.value;
@@ -176,15 +176,15 @@
       if (error) throw error;
 
       currentUser = data.user;
-      showToast('کامیابی سے لاگ ان ہو گئے!', 'success');
+      showToast('Successfully logged in!', 'success');
       showDashboard();
     } catch (err) {
       console.error('Login Error:', err);
-      loginAlert.textContent = err.message || 'لاگ ان نا کام رہا۔ براہ کرم ای میل اور پاس ورڈ درست درج کریں۔';
+      loginAlert.textContent = err.message || 'Login failed. Please check your email and password.';
       loginAlert.style.display = 'block';
     } finally {
       btnLoginSubmit.disabled = false;
-      btnLoginSubmit.innerHTML = '<span>لاگ ان کریں</span>';
+      btnLoginSubmit.innerHTML = '<span>Log In</span>';
     }
   }
 
@@ -193,7 +193,7 @@
     try {
       await supabaseClient.auth.signOut();
       currentUser = null;
-      showToast('لاگ آؤٹ مکمل ہو گیا۔', 'success');
+      showToast('Logged out successfully.', 'success');
       showLoginScreen();
     } catch (err) {
       console.error('Logout error:', err);
@@ -283,9 +283,9 @@
                   name: mp.name || '',
                   name_en: mp.nameEn || '',
                   price: mp.price || 0,
-                  gender: mp.gender || 'سب کے لیے',
+                  gender: mp.gender || 'Unisex / All',
                   img: mp.img || '',
-                  stock: mp.stock || 'موجود ہے',
+                  stock: mp.stock || 'In Stock',
                   in_stock: mp.inStock !== false,
                   featured: mp.featured || false,
                   specs: mp.specs || {}
@@ -306,11 +306,11 @@
       applyFilters();
     } catch (err) {
       console.error('Fetch products error:', err);
-      showToast('پروڈکٹس لوڈ کرنے میں مسئلہ ہوا: ' + err.message, 'error');
+      showToast('Error loading products: ' + err.message, 'error');
       productsTableBody.innerHTML = `
         <tr>
           <td colspan="7" style="text-align: center; padding: 2rem; color: var(--rose);">
-            ڈیٹا لوڈ کرنے میں خرابی۔ براہ کرم چیک کریں کہ کیا آپ نے Supabase میں <code>supabase_schema.sql</code> رن کر دیا ہے؟
+            Failed to load catalog data from Supabase Cloud. Please verify database connection and schema.
           </td>
         </tr>
       `;
@@ -391,7 +391,7 @@
     productsTableBody.innerHTML = `
       <tr>
         <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
-          <span>⏳ ڈیٹا بیس سے مصنوعات لوڈ ہو رہی ہیں...</span>
+          <span>⏳ Loading products from database...</span>
         </td>
       </tr>
     `;
@@ -399,7 +399,7 @@
     if (mobileCardsContainer) {
       mobileCardsContainer.innerHTML = `
         <div style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
-          <span>⏳ ڈیٹا بیس سے مصنوعات لوڈ ہو رہی ہیں...</span>
+          <span>⏳ Loading products from database...</span>
         </div>
       `;
     }
@@ -426,10 +426,10 @@
     };
 
     const categoryNames = {
-      frame: 'فریم',
-      sun: 'دھوپ کے چشمے',
-      contact: 'کانٹیکٹ لینز',
-      lens: 'شیشہ'
+      frame: 'Frame',
+      sun: 'Sunglasses',
+      contact: 'Contact Lens',
+      lens: 'Prescription Lens'
     };
 
     const rowsHtml = filteredProducts.map(p => {
@@ -472,24 +472,24 @@
           <td class="cell-price">
             <div class="price-display">
               <span class="price-currency">Rs.</span>
-              <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="قیمت تبدیل کر کے Enter دبائیں" />
+              <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="Change price and press Enter" />
             </div>
           </td>
 
           <!-- Stock Status Button -->
           <td class="cell-stock">
-            <button type="button" class="stock-toggle-btn ${p.in_stock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock(${p.id}, ${!p.in_stock})" title="اسٹیٹس تبدیل کرنے کے لیے کلک کریں">
-              ${p.in_stock ? '🟢 موجود ہے' : '🔴 پوشیدہ'}
+            <button type="button" class="stock-toggle-btn ${p.in_stock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock(${p.id}, ${!p.in_stock})" title="Click to toggle stock status">
+              ${p.in_stock ? '🟢 In Stock' : '🔴 Hidden'}
             </button>
           </td>
 
           <!-- Actions -->
           <td class="cell-actions">
             <div class="actions-group">
-              <button class="btn btn-secondary btn-icon" onclick="openEditModal(${p.id})" title="ترمیم کریں">
+              <button class="btn btn-secondary btn-icon" onclick="openEditModal(${p.id})" title="Edit Product">
                 <span>✏️</span>
               </button>
-              <button class="btn btn-danger btn-icon" onclick="openDeleteModal(${p.id})" title="ڈیلیٹ کریں">
+              <button class="btn btn-danger btn-icon" onclick="openDeleteModal(${p.id})" title="Delete Product">
                 <span>🗑️</span>
               </button>
             </div>
@@ -532,20 +532,20 @@
 
             <div class="mp-footer">
               <div class="mp-price-group">
-                <span class="mp-price-label">قیمت:</span>
+                <span class="mp-price-label">Price:</span>
                 <span class="price-currency">Rs.</span>
-                <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="قیمت تبدیل کر کے Enter دبائیں" />
+                <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="Change price and press Enter" />
               </div>
 
-              <button type="button" class="stock-toggle-btn ${p.in_stock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock(${p.id}, ${!p.in_stock})" title="اسٹیٹس تبدیل کرنے کے لیے کلک کریں">
-                ${p.in_stock ? '🟢 موجود ہے' : '🔴 پوشیدہ'}
+              <button type="button" class="stock-toggle-btn ${p.in_stock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock(${p.id}, ${!p.in_stock})" title="Click to toggle stock status">
+                ${p.in_stock ? '🟢 In Stock' : '🔴 Hidden'}
               </button>
 
               <div class="actions-group">
-                <button class="btn btn-secondary btn-icon" onclick="openEditModal(${p.id})" title="ترمیم کریں">
+                <button class="btn btn-secondary btn-icon" onclick="openEditModal(${p.id})" title="Edit Product">
                   <span>✏️</span>
                 </button>
-                <button class="btn btn-danger btn-icon" onclick="openDeleteModal(${p.id})" title="ڈیلیٹ کریں">
+                <button class="btn btn-danger btn-icon" onclick="openDeleteModal(${p.id})" title="Delete Product">
                   <span>🗑️</span>
                 </button>
               </div>
@@ -564,7 +564,7 @@
     if (!supabaseClient) return;
 
     try {
-      const stockText = newInStock ? 'موجود ہے' : 'ختم ہے';
+      const stockText = newInStock ? 'In Stock' : 'Out of Stock';
 
       const { error } = await supabaseClient
         .from('products')
@@ -596,7 +596,7 @@
         const btn = tr.querySelector('.stock-toggle-btn');
         if (btn) {
           btn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
-          btn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
+          btn.innerHTML = newInStock ? '🟢 In Stock' : '🔴 Hidden';
           btn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
         }
       }
@@ -612,15 +612,15 @@
         const cardBtn = card.querySelector('.stock-toggle-btn');
         if (cardBtn) {
           cardBtn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
-          cardBtn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
+          cardBtn.innerHTML = newInStock ? '🟢 In Stock' : '🔴 Hidden';
           cardBtn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
         }
       }
 
-      showToast(`پروڈکٹ کا اسٹیٹس اب "${newInStock ? 'دستیاب / ظاہر' : 'پوشیدہ / ختم'}" کر دیا گیا ہے۔`, 'success');
+      showToast(`Product status updated to "${newInStock ? 'In Stock' : 'Hidden / Out of Stock'}".`, 'success');
     } catch (err) {
       console.error('Toggle stock error:', err);
-      showToast('اسٹاک اسٹیٹس تبدیل کرنے میں خرابی: ' + err.message, 'error');
+      showToast('Error updating stock status: ' + err.message, 'error');
       loadProducts(); // revert on error
     }
   };
@@ -630,7 +630,7 @@
 
     const price = parseFloat(newPriceVal);
     if (isNaN(price) || price < 0) {
-      showToast('براہ کرم درست قیمت درج کریں۔', 'error');
+      showToast('Please enter a valid price.', 'error');
       return;
     }
 
@@ -650,10 +650,10 @@
         input.value = price;
       });
 
-      showToast(`قیمت کامیابی سے Rs. ${price.toLocaleString()} اپڈیٹ ہو گئی ہے۔`, 'success');
+      showToast(`Price successfully updated to Rs. ${price.toLocaleString()}.`, 'success');
     } catch (err) {
       console.error('Quick price update error:', err);
-      showToast('قیمت اپڈیٹ کرنے میں خرابی: ' + err.message, 'error');
+      showToast('Error updating price: ' + err.message, 'error');
     }
   };
 
@@ -666,53 +666,53 @@
 
   const SUBCATEGORIES_MAP = {
     frame: [
-      { id: "چوکور", name: "چوکور" },
-      { id: "گول", name: "گول" },
-      { id: "کیٹ آئی", name: "کیٹ آئی" },
-      { id: "بغیر فریم", name: "بغیر فریم" },
-      { id: "بچوں کے", name: "بچوں کے" }
+      { id: "Rectangle / Square", name: "Rectangle / Square" },
+      { id: "Round", name: "Round" },
+      { id: "Cat-Eye", name: "Cat-Eye" },
+      { id: "Rimless", name: "Rimless" },
+      { id: "Kids", name: "Kids Frames" }
     ],
     sun: [
-      { id: "پروٹیکٹو", name: "پروٹیکٹو" },
-      { id: "اسٹائلش", name: "اسٹائلش" },
-      { id: "برانڈڈ", name: "برانڈڈ" },
-      { id: "ویفیرر", name: "ویفیرر" }
+      { id: "100% UV Protection", name: "100% UV Protection" },
+      { id: "Stylish", name: "Stylish" },
+      { id: "Branded", name: "Branded (Gucci, Hermes, YSL)" },
+      { id: "Wayfarer", name: "Wayfarer" }
     ],
     contact: [
       { id: "Bella", name: "Bella" },
       { id: "Comfort", name: "Comfort" },
-      { id: "Comfort. Toric", name: "Comfort Toric" },
-      { id: "Comfort By Pretty", name: "Pretty" },
-      { id: "New Bio Transparent", name: "Bio" },
+      { id: "Comfort Toric", name: "Comfort Toric" },
+      { id: "Pretty", name: "Comfort By Pretty" },
+      { id: "New Bio Transparent", name: "New Bio Transparent" },
       { id: "Adore", name: "Adore" },
       { id: "Vision 6", name: "Vision 6" }
     ],
     lens: [
-      { id: "سادہ", name: "سادہ" },
-      { id: "ہارڈ کوٹنگ (اینٹی اسکریچ)", name: "ہارڈ کوٹنگ" },
-      { id: "بلیو کٹ + فوٹو کرومک", name: "بلیو کٹ + فوٹو" },
-      { id: "فوٹو کرومک (دھوپ چھاؤں)", name: "فوٹو کرومک" },
-      { id: "بلیو کٹ (Hard Multi Coating)", name: "اینٹی بلیو لائٹ" }
+      { id: "Single Vision", name: "Single Vision" },
+      { id: "Hard Coat (Anti-Scratch)", name: "Hard Coat (Anti-Scratch)" },
+      { id: "Blue Cut + Photochromic", name: "Blue Cut + Photochromic" },
+      { id: "Photochromic", name: "Photochromic" },
+      { id: "Anti-Blue Light (HMC)", name: "Anti-Blue Light (HMC)" }
     ]
   };
 
   const DYNAMIC_SPECS_FIELDS = {
     frame: [
-      { key: "size", label: "سائز (Size)", placeholder: "مثال: 52" },
-      { key: "sideLength", label: "ڈنڈی لمبائی (Side Length)", placeholder: "مثال: 140" },
-      { key: "material", label: "میٹریل و رنگ (Material & Color)", placeholder: "مثال: TR90 کالا, میٹل گولڈن" }
+      { key: "size", label: "Size (Eye-Bridge-Temple)", placeholder: "e.g. 52-16-140" },
+      { key: "sideLength", label: "Temple Length", placeholder: "e.g. 140" },
+      { key: "material", label: "Material & Color", placeholder: "e.g. TR90 Black, Metal Gold" }
     ],
     sun: [
-      { key: "color", label: "رنگ (Color)", placeholder: "مثال: B2 Black, Brown" },
-      { key: "uv", label: "تحفظ (UV Protection)", placeholder: "مثال: 100% UV Protection" }
+      { key: "color", label: "Color / Shades", placeholder: "e.g. B2 Black, Brown, Green" },
+      { key: "uv", label: "UV Protection", placeholder: "e.g. 100% UV Protection (UV400)" }
     ],
     contact: [
-      { key: "powerRange", label: "پاور رینج (Power Range)", placeholder: "مثال: -0.50 To -8.00" },
-      { key: "diaBc", label: "قطر و بیس کرو (B.C / Dia)", placeholder: "مثال: 8.60mm / 14.5mm" }
+      { key: "powerRange", label: "Power Range", placeholder: "e.g. -0.50 To -8.00" },
+      { key: "diaBc", label: "Diameter & Base Curve (Dia / B.C)", placeholder: "e.g. 14.20mm / 8.60mm" }
     ],
     lens: [
-      { key: "powerRange", label: "پاور کی حد (Power Range)", placeholder: "مثال: Plano to -6.00" },
-      { key: "coating", label: "کوٹنگ (Coating)", placeholder: "مثال: ہارڈ کوٹنگ, اینٹی اسکریچ" }
+      { key: "powerRange", label: "Power Range", placeholder: "e.g. Plano to -6.00" },
+      { key: "coating", label: "Lens Coating", placeholder: "e.g. Hard Coating, Anti-Scratch, HMC" }
     ]
   };
 
@@ -736,7 +736,7 @@
     // Custom option
     const customOpt = document.createElement('option');
     customOpt.value = '__custom__';
-    customOpt.textContent = '✏️ + نئی قسم خود لکھیں (Custom)...';
+    customOpt.textContent = '✏️ + Enter Custom Type...';
     if (selectedType && !matched) {
       customOpt.selected = true;
       if (prodTypeCustom) {
@@ -757,13 +757,13 @@
     dynamicSpecsContainer.innerHTML = '';
 
     const catTitles = {
-      frame: 'فریم کے ضروری فیچرز (Frame Details)',
-      sun: 'دھوپ کے چشمے کی تفصیلات (Sunglasses Details)',
-      contact: 'کانٹیکٹ لینز کی تفصیلات (Contact Lens Details)',
-      lens: 'نظر کے شیشے کی تفصیلات (Optical Lens Details)'
+      frame: 'Frame Specifications',
+      sun: 'Sunglasses Specifications',
+      contact: 'Contact Lens Specifications',
+      lens: 'Optical Lens Specifications'
     };
 
-    specsCategoryTitle.textContent = catTitles[cat] || 'خصوصیات (Specs)';
+    specsCategoryTitle.textContent = catTitles[cat] || 'Specifications';
 
     fields.forEach(item => {
       const val = existingSpecs[item.key] || '';
@@ -783,7 +783,7 @@
     const fields = DYNAMIC_SPECS_FIELDS[cat] || [];
     const specs = {
       code: prodCode.value.trim(),
-      stock: (prodInStock.value === 'true') ? 'موجود ہے' : 'ختم ہے'
+      stock: (prodInStock.value === 'true') ? 'In Stock' : 'Out of Stock'
     };
 
     fields.forEach(f => {
@@ -802,7 +802,7 @@
     const p = allProducts.find(item => item.id === id);
     if (!p) return;
 
-    modalTitle.textContent = '✏️ پروڈکٹ میں ترمیم کریں';
+    modalTitle.textContent = '✏️ Edit Product';
     prodFormId.value = p.id;
     prodCat.value = p.cat;
     prodCode.value = p.code || '';
@@ -828,7 +828,7 @@
   };
 
   btnOpenAddModal.addEventListener('click', () => {
-    modalTitle.textContent = '➕ نیا پروڈکٹ شامل کریں';
+    modalTitle.textContent = '➕ Add New Product';
     productForm.reset();
     prodFormId.value = '';
     prodInStock.value = 'true';
@@ -862,9 +862,13 @@
     });
   }
 
-  prodInStock.addEventListener('change', () => {
-    modalStockLabel.textContent = prodInStock.checked ? 'موجود ہے' : 'پوشیدہ';
-  });
+  if (prodInStock) {
+    prodInStock.addEventListener('change', () => {
+      if (modalStockLabel) {
+        modalStockLabel.textContent = prodInStock.checked ? 'In Stock' : 'Hidden';
+      }
+    });
+  }
 
   // Image Upload handler
   imageUploadWrapper.addEventListener('click', () => prodImageFile.click());
@@ -887,7 +891,7 @@
 
     const btnSave = document.getElementById('btnSaveProduct');
     btnSave.disabled = true;
-    btnSave.innerHTML = '<span>محفوظ ہو رہا ہے...</span>';
+    btnSave.innerHTML = '<span>Saving...</span>';
 
     try {
       const cat = prodCat.value;
@@ -922,7 +926,7 @@
 
       const specs = collectSpecsFromForm(cat);
       const isEditing = !!prodFormId.value;
-      const finalType = prodType.value === '__custom__' ? (prodTypeCustom.value.trim() || 'عام') : prodType.value;
+      const finalType = prodType.value === '__custom__' ? (prodTypeCustom.value.trim() || 'Standard') : prodType.value;
       const isInStock = prodInStock.value === 'true';
       const productPayload = {
         code,
@@ -931,9 +935,9 @@
         name: prodName.value.trim(),
         name_en: null,
         price: parseFloat(prodPrice.value) || 0,
-        gender: 'سب کے لیے',
+        gender: 'Unisex / All',
         img: imgPath,
-        stock: isInStock ? 'موجود ہے' : 'ختم ہے',
+        stock: isInStock ? 'In Stock' : 'Out of Stock',
         in_stock: isInStock,
         specs
       };
@@ -946,24 +950,24 @@
           .eq('id', id);
 
         if (error) throw error;
-        showToast('پروڈکٹ کامیابی سے اپڈیٹ ہو گئی!', 'success');
+        showToast('Product updated successfully!', 'success');
       } else {
         const { error } = await supabaseClient
           .from('products')
           .insert([productPayload]);
 
         if (error) throw error;
-        showToast('نیا پروڈکٹ کامیابی سے شامل کر دیا گیا!', 'success');
+        showToast('New product added successfully!', 'success');
       }
 
       closeModal(productModal);
       await loadProducts();
     } catch (err) {
       console.error('Save product error:', err);
-      showToast('محفوظ کرنے میں خرابی: ' + err.message, 'error');
+      showToast('Error saving product: ' + err.message, 'error');
     } finally {
       btnSave.disabled = false;
-      btnSave.innerHTML = '<span>💾 محفوظ کریں</span>';
+      btnSave.innerHTML = '<span>💾 Save Product</span>';
     }
   });
 
@@ -982,7 +986,7 @@
     if (!productToDelete || !supabaseClient) return;
 
     btnConfirmDelete.disabled = true;
-    btnConfirmDelete.textContent = 'ڈیلیٹ ہو رہا ہے...';
+    btnConfirmDelete.textContent = 'Deleting...';
 
     try {
       const { error } = await supabaseClient
@@ -992,16 +996,16 @@
 
       if (error) throw error;
 
-      showToast(`پروڈکٹ ${productToDelete.code} کامیابی سے ڈیلیٹ ہو گئی۔`, 'success');
+      showToast(`Product ${productToDelete.code} deleted successfully.`, 'success');
       closeModal(deleteModal);
       productToDelete = null;
       await loadProducts();
     } catch (err) {
       console.error('Delete product error:', err);
-      showToast('ڈیلیٹ کرنے میں خرابی: ' + err.message, 'error');
+      showToast('Error deleting product: ' + err.message, 'error');
     } finally {
       btnConfirmDelete.disabled = false;
-      btnConfirmDelete.textContent = 'ہاں، ڈیلیٹ کریں';
+      btnConfirmDelete.textContent = 'Yes, Delete';
     }
   });
 
@@ -1012,7 +1016,7 @@
     btnLogout.addEventListener('click', handleLogout);
 
     btnRefresh.addEventListener('click', () => {
-      showToast('ڈیٹا ری فریش ہو رہا ہے...', 'success');
+      showToast('Refreshing products data...', 'success');
       loadProducts();
     });
 
