@@ -6,9 +6,9 @@
 (function () {
   'use strict';
 
-  // Hardcoded Supabase Configuration
-  const TOC_SUPABASE_URL = "https://iwtpzgkxdrjgoalpvcyu.supabase.co";
-  const TOC_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3dHB6Z2t4ZHJqZ29hbHB2Y3l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MDU0NTcsImV4cCI6MjExMTA4MTQ1N30.B7KwtbDuY97oOR-Qt-pPRJ9wFKie4i9y-54bX7A0XvE";
+  // Hardcoded Supabase Configuration (Dedicated project for English portal)
+  const TOC_SUPABASE_URL = "";
+  const TOC_SUPABASE_KEY = "";
 
   // State Management
   let supabaseClient = null;
