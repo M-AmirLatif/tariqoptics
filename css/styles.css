@@ -2421,7 +2421,7 @@ body.order-modal-open {
 .lightbox-modal {
   background: var(--card);
   width: 100%;
-  max-width: 820px;
+  max-width: 860px;
   max-height: 90vh;
   border-radius: var(--radius-lg);
   border: 2px solid var(--brass);
@@ -2430,48 +2430,77 @@ body.order-modal-open {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.75rem;
+  padding: 2.25rem 3rem 2rem 3rem;
 }
 
 .lightbox-close-btn {
   position: absolute;
-  top: 16px;
-  left: 16px; /* Left side in RTL */
-  width: 44px;
-  height: 44px;
+  top: 14px;
+  right: 14px;
+  left: auto;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 10;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.lightbox-close-btn:hover {
+  transform: scale(1.08);
+  background: var(--line);
 }
 
 .lightbox-nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   color: var(--heading);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 5;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.lightbox-prev-btn { right: 8px; }
-.lightbox-next-btn { left: 8px; }
+.lightbox-nav-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  border-color: var(--brass);
+}
+
+.lightbox-prev-btn {
+  left: 8px;
+  right: auto;
+}
+
+.lightbox-next-btn {
+  right: 8px;
+  left: auto;
+}
+
+@media (max-width: 700px) {
+  .lightbox-modal {
+    padding: 2.5rem 1.25rem 1.5rem 1.25rem;
+  }
+  .lightbox-nav-btn {
+    display: none;
+  }
+}
 
 .lightbox-content-grid {
   display: grid;
@@ -3450,44 +3479,49 @@ html, body {
 /* Mobile Header (<600px) */
 @media (max-width: 600px) {
   .site-header .container {
-    padding: 0 0.65rem !important;
+    padding: 0 0.5rem !important;
   }
   .header-content {
     gap: 0.35rem !important;
+    justify-content: space-between !important;
+  }
+  .brand-link {
+    gap: 0.45rem !important;
+    flex-shrink: 0 !important;
   }
   .brand-title {
-    font-size: 1.12rem !important;
-    line-height: 1.5 !important;
+    font-size: clamp(0.95rem, 4vw, 1.15rem) !important;
+    line-height: 1.35 !important;
   }
   .brand-logo-svg {
-    width: 34px !important;
-    height: 34px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
   }
   .brand-sub {
     display: none !important;
   }
   .header-actions {
-    gap: 0.3rem !important;
+    gap: 0.35rem !important;
+    flex-shrink: 0 !important;
   }
   .header-actions .btn {
-    width: 40px !important;
-    min-width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
     padding: 0 !important;
   }
+  /* On mobile under 600px, hide duplicate call button from sticky header to prevent crowding.
+     Call Us & WhatsApp are prominently featured directly in hero buttons and inside the mobile drawer. */
   .site-header .conf-phone-primary {
-    border-radius: 50% !important;
-  }
-  .site-header .conf-phone-primary .btn-text-full,
-  .site-header .conf-phone-primary .btn-text-short {
     display: none !important;
   }
   .cart-icon-btn, .site-header .theme-toggle-btn, .menu-toggle-btn {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
   }
 }
 
