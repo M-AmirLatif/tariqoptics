@@ -797,6 +797,43 @@
   }
 
 
+  // Unified Scroll Locking (Guarantees background webpage cannot scroll when modal or drawer is open)
+  let scrollLockCount = 0;
+  let savedScrollY = 0;
+
+  function lockScroll() {
+    if (scrollLockCount === 0) {
+      savedScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.documentElement.classList.add('scroll-locked');
+      document.body.classList.add('scroll-locked');
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    }
+    scrollLockCount++;
+  }
+
+  function unlockScroll(targetScrollY) {
+    if (scrollLockCount > 0) {
+      scrollLockCount--;
+    }
+    if (scrollLockCount === 0) {
+      document.documentElement.classList.remove('scroll-locked');
+      document.body.classList.remove('scroll-locked');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      const restoreY = (typeof targetScrollY === 'number') ? targetScrollY : savedScrollY;
+      window.scrollTo(0, restoreY);
+    }
+  }
+
   // Mobile Nav Drawer Toggle
   function openDrawer() {
     if (dom.mobileNavDrawer) {
@@ -809,9 +846,7 @@
     if (dom.menuToggleBtn) {
       dom.menuToggleBtn.setAttribute('aria-expanded', 'true');
     }
-    document.documentElement.classList.add('drawer-locked');
-    document.body.classList.add('drawer-locked');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
   }
 
   function closeDrawer() {
@@ -825,9 +860,7 @@
     if (dom.menuToggleBtn) {
       dom.menuToggleBtn.setAttribute('aria-expanded', 'false');
     }
-    document.documentElement.classList.remove('drawer-locked');
-    document.body.classList.remove('drawer-locked');
-    document.body.style.overflow = '';
+    unlockScroll();
   }
 
   function toggleDrawer() {
@@ -908,8 +941,7 @@
       dom.orderModalOverlay.style.display = 'flex';
       void dom.orderModalOverlay.offsetWidth;
       dom.orderModalOverlay.classList.add('active');
-      document.documentElement.classList.add('order-modal-open');
-      document.body.classList.add('order-modal-open');
+      lockScroll();
 
       // Sync inputs from page to modal if user already typed on page
       const pageName = document.getElementById('order-name');
@@ -940,8 +972,7 @@
   function closeOrderModal() {
     if (dom.orderModalOverlay) {
       dom.orderModalOverlay.classList.remove('active');
-      document.documentElement.classList.remove('order-modal-open');
-      document.body.classList.remove('order-modal-open');
+      unlockScroll();
       setTimeout(() => {
         if (!dom.orderModalOverlay.classList.contains('active')) {
           dom.orderModalOverlay.style.display = 'none';
@@ -1416,7 +1447,7 @@
         dom.lightboxCloseBtn?.focus();
       }, 10);
     }
-    document.body.style.overflow = 'hidden';
+    lockScroll();
   }
 
   function closeLightbox() {
@@ -1429,7 +1460,7 @@
         }
       }, 250);
     }
-    document.body.style.overflow = '';
+    unlockScroll();
     if (state.lightbox.lastFocusedElement) {
       state.lightbox.lastFocusedElement.focus();
     }
@@ -1624,6 +1655,12 @@
       dom.lightboxOverlay.addEventListener('click', (e) => {
         if (e.target === dom.lightboxOverlay) closeLightbox();
       });
+      dom.lightboxOverlay.addEventListener('wheel', (e) => {
+        if (e.target === dom.lightboxOverlay) e.preventDefault();
+      }, { passive: false });
+      dom.lightboxOverlay.addEventListener('touchmove', (e) => {
+        if (e.target === dom.lightboxOverlay) e.preventDefault();
+      }, { passive: false });
     }
 
     // Mobile Drawer Toggle
@@ -1635,6 +1672,9 @@
     }
     if (dom.mobileNavBackdrop) {
       dom.mobileNavBackdrop.addEventListener('click', closeDrawer);
+      dom.mobileNavBackdrop.addEventListener('wheel', (e) => {
+        e.preventDefault();
+      }, { passive: false });
       dom.mobileNavBackdrop.addEventListener('touchmove', (e) => {
         e.preventDefault();
       }, { passive: false });
@@ -1656,6 +1696,12 @@
       dom.orderModalOverlay.addEventListener('click', (e) => {
         if (e.target === dom.orderModalOverlay) closeOrderModal();
       });
+      dom.orderModalOverlay.addEventListener('wheel', (e) => {
+        if (e.target === dom.orderModalOverlay) e.preventDefault();
+      }, { passive: false });
+      dom.orderModalOverlay.addEventListener('touchmove', (e) => {
+        if (e.target === dom.orderModalOverlay) e.preventDefault();
+      }, { passive: false });
     }
     if (dom.modalPrescriptionInput) {
       dom.modalPrescriptionInput.addEventListener('change', (e) => {
@@ -1687,7 +1733,7 @@
         if (!targetId) return;
 
         // Open dedicated order window if clicking on order / cart buttons
-        if (targetId === 'order-section' || link.classList.contains('cart-icon-btn') || link.classList.contains('drawer-link-highlight')) {
+        if (targetId === 'order-section' || link.classList.contains('cart-icon-btn')) {
           e.preventDefault();
           closeDrawer();
           openOrderModal();
@@ -1699,15 +1745,35 @@
           setCategory(cat);
         }
 
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          if (history.pushState) {
-            history.pushState(null, null, `#${targetId}`);
-          }
-        }
+        e.preventDefault();
         closeDrawer();
+
+        setTimeout(() => {
+          if (targetId === 'top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (history.pushState) history.pushState(null, null, '#top');
+            return;
+          }
+
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const header = document.querySelector('.site-header');
+            const headerHeight = header ? header.offsetHeight : 70;
+            const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight - 14;
+            window.scrollTo({
+              top: Math.max(0, targetPos),
+              behavior: 'smooth'
+            });
+            if (history.pushState) {
+              history.pushState(null, null, `#${targetId}`);
+            }
+
+            if (targetId === 'prescription-card-box') {
+              targetEl.classList.add('highlight-pulse');
+              setTimeout(() => targetEl.classList.remove('highlight-pulse'), 1800);
+            }
+          }
+        }, 60);
       });
     });
 
