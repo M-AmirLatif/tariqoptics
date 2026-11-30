@@ -3746,7 +3746,8 @@ html, body {
   align-items: center !important;
 }
 
-.header-actions .btn:not(.menu-toggle-btn) {
+.header-actions .theme-toggle-btn,
+.header-actions .cart-icon-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -4001,4 +4002,27 @@ textarea.form-control {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
+}
+
+/* Mobile Header Clean Action Group (<1080px): Exactly 3 round buttons (Theme, Cart, Menu) */
+@media (max-width: 1079px) {
+  .site-header a.header-phone-btn,
+  .site-header a.conf-phone-primary,
+  .site-header a[aria-label="Call Us Directly"],
+  .header-actions a.header-phone-btn,
+  .header-actions a.conf-phone-primary,
+  .header-actions a[aria-label="Call Us Directly"] {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+  .brand-title {
+    font-size: clamp(0.92rem, 3.8vw, 1.12rem) !important;
+    letter-spacing: -0.2px;
+  }
 }
