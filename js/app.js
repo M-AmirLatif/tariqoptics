@@ -371,6 +371,9 @@
       const isActive = btn.textContent.includes(SHOP_CONFIG.categories.find(c => c.id === catId)?.name || '');
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive && dom.categoryTabs) {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
 
     renderSubcatChips();

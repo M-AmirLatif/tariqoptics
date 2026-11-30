@@ -465,23 +465,9 @@ img {
     width: 36px;
     height: 36px;
   }
-  .site-header .conf-phone-primary {
-    padding: 0 0.65rem;
-    font-size: 0.9rem;
-    min-width: 44px;
-    height: 44px;
-  }
-  .site-header .conf-phone-primary .btn-text-full {
-    display: none;
-  }
-  .site-header .conf-phone-primary .btn-text-short {
-    display: inline;
-  }
-}
-
-@media (min-width: 521px) {
-  .site-header .conf-phone-primary .btn-text-short {
-    display: none;
+  .site-header .conf-phone-primary,
+  .site-header .header-phone-btn {
+    display: none !important;
   }
 }
 
@@ -989,17 +975,31 @@ img {
   text-align: center;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .category-tabs-scroll {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    padding: 0.35rem 0.25rem 0.65rem !important;
     gap: 0.5rem !important;
+    justify-content: flex-start !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  .category-tabs-scroll::-webkit-scrollbar {
+    display: none !important;
   }
   .tab-btn {
-    width: 100% !important;
-    padding: 0.55rem 0.5rem !important;
+    flex: 0 0 auto !important;
+    scroll-snap-align: start !important;
+    padding: 0.55rem 1.15rem !important;
     font-size: 0.92rem !important;
-    min-height: 44px !important;
+    white-space: nowrap !important;
+    border-radius: var(--radius-pill) !important;
+    min-height: 42px !important;
   }
 }
 
@@ -1932,27 +1932,75 @@ textarea.form-control {
   margin-top: 0.75rem;
 }
 
+.contact-section {
+  padding-bottom: 5.5rem !important;
+}
+
+.contact-card {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
 .phone-action-links .btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  white-space: nowrap !important;
-  gap: 0.5rem;
-  padding: 0.8rem 1rem;
-  font-size: clamp(0.88rem, 3.2vw, 1rem);
-  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.25rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.95rem !important;
+  width: 100% !important;
+  border-radius: var(--radius-md) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
 }
 
 .phone-action-links .btn span {
-  white-space: nowrap !important;
+  font-size: 0.88rem !important;
+  color: inherit !important;
+  opacity: 0.92 !important;
+  white-space: normal !important;
 }
 
 .phone-action-links .btn .num {
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
   white-space: nowrap !important;
-  flex-shrink: 0;
-  font-weight: 700;
-  font-size: 1.05rem;
+}
+
+@media (min-width: 520px) {
+  .phone-action-links .btn {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    padding: 0.8rem 1.25rem !important;
+  }
+}
+
+.service-wa-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.55rem !important;
+  padding: 0.85rem 1.35rem !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-md) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 380px !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+}
+
+@media (max-width: 600px) {
+  .service-wa-btn {
+    width: 100% !important;
+    font-size: 0.95rem !important;
+    padding: 0.85rem 1rem !important;
+  }
 }
 
 /* ---------- 14. Footer ---------- */
@@ -3406,7 +3454,17 @@ html, body {
   margin-left: auto !important;
 }
 
+/* Sticky Header Phone Button Visibility */
+.header-phone-btn,
+.site-header .conf-phone-primary {
+  display: none !important;
+}
+
 @media (min-width: 1080px) and (max-width: 1260px) {
+  .site-header .conf-phone-primary,
+  .site-header .header-phone-btn {
+    display: inline-flex !important;
+  }
   .site-header .conf-phone-primary .btn-text-full {
     display: none !important;
   }
@@ -3424,6 +3482,10 @@ html, body {
 }
 
 @media (min-width: 1261px) {
+  .site-header .conf-phone-primary,
+  .site-header .header-phone-btn {
+    display: inline-flex !important;
+  }
   .site-header .conf-phone-primary .btn-text-full {
     display: inline !important;
   }
@@ -3526,7 +3588,8 @@ html, body {
   }
   /* On mobile under 600px, hide duplicate call button from sticky header to prevent crowding.
      Call Us & WhatsApp are prominently featured directly in hero buttons and inside the mobile drawer. */
-  .site-header .conf-phone-primary {
+  .site-header .conf-phone-primary,
+  .site-header .header-phone-btn {
     display: none !important;
   }
   .cart-icon-btn, .site-header .theme-toggle-btn, .menu-toggle-btn {
