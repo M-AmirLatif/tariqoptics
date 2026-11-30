@@ -800,20 +800,13 @@
   }
 
 
-  // Unified Scroll Locking (Guarantees background webpage cannot scroll when modal or drawer is open)
+  // Unified Scroll Locking (Keeps webpage at exact scroll position with zero jumps)
   let scrollLockCount = 0;
-  let savedScrollY = 0;
 
   function lockScroll() {
     if (scrollLockCount === 0) {
-      savedScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
       document.documentElement.classList.add('scroll-locked');
       document.body.classList.add('scroll-locked');
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${savedScrollY}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
       document.body.style.overflow = 'hidden';
     }
     scrollLockCount++;
@@ -826,14 +819,10 @@
     if (scrollLockCount === 0) {
       document.documentElement.classList.remove('scroll-locked');
       document.body.classList.remove('scroll-locked');
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
       document.body.style.overflow = '';
-      const restoreY = (typeof targetScrollY === 'number') ? targetScrollY : savedScrollY;
-      window.scrollTo(0, restoreY);
+      if (typeof targetScrollY === 'number') {
+        window.scrollTo(0, targetScrollY);
+      }
     }
   }
 
@@ -1465,7 +1454,11 @@
     }
     unlockScroll();
     if (state.lightbox.lastFocusedElement) {
-      state.lightbox.lastFocusedElement.focus();
+      try {
+        state.lightbox.lastFocusedElement.focus({ preventScroll: true });
+      } catch (e) {
+        state.lightbox.lastFocusedElement.focus();
+      }
     }
   }
 

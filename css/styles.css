@@ -2455,8 +2455,6 @@ html.drawer-locked,
 body.drawer-locked {
   overflow: hidden !important;
   overscroll-behavior: none !important;
-  touch-action: none !important;
-  height: 100% !important;
 }
 
 /* ---------- 16. Lightbox / Detail View Modal ---------- */
@@ -2763,8 +2761,6 @@ html.drawer-locked,
 body.drawer-locked {
   overflow: hidden !important;
   overscroll-behavior: none !important;
-  touch-action: none !important;
-  height: 100% !important;
 }
 
 .mobile-nav-drawer.active {
