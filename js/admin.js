@@ -6,9 +6,10 @@
 (function () {
   'use strict';
 
-  // Hardcoded Supabase Configuration (Dedicated project for English portal)
-  const TOC_SUPABASE_URL = "";
-  const TOC_SUPABASE_KEY = "";
+  // Hardcoded Supabase Configuration (Using dedicated 'products_en' table for 100% independence)
+  const TOC_SUPABASE_URL = "https://iwtpzgkxdrjgoalpvcyu.supabase.co";
+  const TOC_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3dHB6Z2t4ZHJqZ29hbHB2Y3l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MDU0NTcsImV4cCI6MjExMTA4MTQ1N30.B7KwtbDuY97oOR-Qt-pPRJ9wFKie4i9y-54bX7A0XvE";
+  const TOC_PRODUCTS_TABLE = (window.SHOP_CONFIG && SHOP_CONFIG.supabase && SHOP_CONFIG.supabase.table) || "products_en";
 
   // State Management
   let supabaseClient = null;
@@ -231,7 +232,7 @@
 
     try {
       const { data, error } = await supabaseClient
-        .from('products')
+        .from(TOC_PRODUCTS_TABLE)
         .select('*')
         .order('id', { ascending: true });
 
@@ -257,7 +258,7 @@
               if (priceMap[zp.code]) {
                 const newPrice = priceMap[zp.code];
                 zp.price = newPrice;
-                await supabaseClient.from('products').update({ price: newPrice }).eq('id', zp.id);
+                await supabaseClient.from(TOC_PRODUCTS_TABLE).update({ price: newPrice }).eq('id', zp.id);
               }
             }
           }
@@ -290,7 +291,7 @@
                   featured: mp.featured || false,
                   specs: mp.specs || {}
                 };
-                const { data: inserted, error: insErr } = await supabaseClient.from('products').insert([rec]).select();
+                const { data: inserted, error: insErr } = await supabaseClient.from(TOC_PRODUCTS_TABLE).insert([rec]).select();
                 if (!insErr && inserted && inserted[0]) {
                   allProducts.push(inserted[0]);
                 }
@@ -567,7 +568,7 @@
       const stockText = newInStock ? 'In Stock' : 'Out of Stock';
 
       const { error } = await supabaseClient
-        .from('products')
+        .from(TOC_PRODUCTS_TABLE)
         .update({
           in_stock: newInStock,
           stock: stockText
@@ -636,7 +637,7 @@
 
     try {
       const { error } = await supabaseClient
-        .from('products')
+        .from(TOC_PRODUCTS_TABLE)
         .update({ price })
         .eq('id', id);
 
@@ -945,7 +946,7 @@
       if (isEditing) {
         const id = parseInt(prodFormId.value, 10);
         const { error } = await supabaseClient
-          .from('products')
+          .from(TOC_PRODUCTS_TABLE)
           .update(productPayload)
           .eq('id', id);
 
@@ -953,7 +954,7 @@
         showToast('Product updated successfully!', 'success');
       } else {
         const { error } = await supabaseClient
-          .from('products')
+          .from(TOC_PRODUCTS_TABLE)
           .insert([productPayload]);
 
         if (error) throw error;
@@ -990,7 +991,7 @@
 
     try {
       const { error } = await supabaseClient
-        .from('products')
+        .from(TOC_PRODUCTS_TABLE)
         .delete()
         .eq('id', productToDelete.id);
 

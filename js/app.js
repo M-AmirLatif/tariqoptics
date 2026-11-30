@@ -287,14 +287,16 @@
     };
   }
 
+  const TOC_PRODUCTS_TABLE = (window.SHOP_CONFIG && SHOP_CONFIG.supabase && SHOP_CONFIG.supabase.table) || 'products_en';
+
   let realtimeSubscribed = false;
   function initRealtimeSubscription(sb) {
     if (realtimeSubscribed || !sb) return;
     try {
       sb.channel('realtime-products')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
-          console.log('Realtime change detected in products table, refreshing catalog...');
-          const { data } = await sb.from('products').select('*').eq('in_stock', true).order('id', { ascending: true });
+        .on('postgres_changes', { event: '*', schema: 'public', table: TOC_PRODUCTS_TABLE }, async () => {
+          console.log(`Realtime change detected in ${TOC_PRODUCTS_TABLE} table, refreshing catalog...`);
+          const { data } = await sb.from(TOC_PRODUCTS_TABLE).select('*').eq('in_stock', true).order('id', { ascending: true });
           if (Array.isArray(data)) {
             state.allProducts = data.map(normalizeProductFromSupabase);
             applyFilters();
@@ -313,7 +315,7 @@
     if (sb) {
       try {
         const { data, error } = await sb
-          .from('products')
+          .from(TOC_PRODUCTS_TABLE)
           .select('*')
           .eq('in_stock', true)
           .order('id', { ascending: true });

@@ -22,10 +22,11 @@ const SHOP_CONFIG = {
   // WhatsApp Number for orders (Country code 92, no leading +)
   whatsappNumber: "923084454785",
   
-  // Supabase Configuration (Dedicated project for English storefront)
+  // Supabase Configuration (Using dedicated 'products_en' table for 100% independence)
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://iwtpzgkxdrjgoalpvcyu.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3dHB6Z2t4ZHJqZ29hbHB2Y3l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MDU0NTcsImV4cCI6MjExMTA4MTQ1N30.B7KwtbDuY97oOR-Qt-pPRJ9wFKie4i9y-54bX7A0XvE",
+    table: "products_en"
   },
   
   // Address & Location
